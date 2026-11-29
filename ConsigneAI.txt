@@ -1,0 +1,188 @@
+# Les problèmes que tu peux rencontrer, de l'introduction à la conclusion
+
+Bonne démarche de tout anticiper avant d'avoir la base. Je les classe par étape du document, avec pour chacun **le risque** et **la parade**. Tu peux t'en servir comme checklist de projet.
+
+---
+
+## 0. Avant même de rédiger : accès aux données et cadrage
+
+| Problème | Parade |
+|---|---|
+| **Accès tardif ou refusé à la base** (ANSD, convention, délais) | Demander tôt à l'encadrant ou à l'ANSD ; prévoir un plan B (autre vague, base d'enquête similaire comme l'ESPS ou l'EHCVM, ou base pédagogique fournie par l'école). |
+| **Documentation absente** (dictionnaire de variables, manuel de l'enquêteur, plan de sondage) | Réclamer le questionnaire et la méthodologie en même temps que la base. Sans eux, tu ne peux pas définir les statuts ni les poids. |
+| **Énoncé flou sur l'ampleur attendue** (nombre de pages, niveau de technicité, quelles méthodes sont obligatoires) | Clarifier avec l'encadrant : les 4 volets sont-ils tous obligatoires ? Avec quelle profondeur ? |
+| **Binôme mal coordonné** (doublons, incohérences, un seul qui code) | Répartition claire, fichier de décisions partagé, versionnage du code, points réguliers. |
+| **Sous-estimer le temps de préparation des données** | Prévoir que le nettoyage et l'appariement prennent la moitié du temps total. |
+
+---
+
+## 1. Introduction et problématique
+
+- **Sujet trop large ou descriptif.** Risque d'écrire « un état des lieux de l'emploi au Sénégal ». Parade : formuler une **question de recherche précise** (par exemple : « Quels facteurs déterminent la sortie du chômage vers l'emploi plutôt que vers l'inactivité, en particulier pour les jeunes et les femmes ? »), et si possible 2 ou 3 hypothèses testables.
+- **Absence de contribution claire.** Parade : dire en quoi ton travail apporte quelque chose (données récentes, approche en flux plutôt qu'en stock, prise en compte de l'attrition).
+- **Contexte trop générique.** Parade : ancrer dans les spécificités du Sénégal : poids de l'informel, travail indépendant et familial, inactivité féminine, chômage des diplômés, sous-emploi, migration, saisonnalité agricole.
+- **Confusion entre chômage et sous-emploi.** Au Sénégal, le chômage au sens BIT est faible, alors que le sous-emploi et l'informalité sont massifs. Il faut expliquer dès l'introduction pourquoi la distinction emploi/chômage/inactivité est délicate dans ce contexte, car cela justifie tes choix ensuite.
+
+---
+
+## 2. Revue de littérature
+
+- **Littérature introuvable** sur le Sénégal en flux de main-d'œuvre. Parade : élargir à l'Afrique subsaharienne et aux pays en développement (travaux sur Afrique du Sud, Ghana, Kenya, Côte d'Ivoire, Maroc, Tunisie), puis aux travaux fondateurs sur les flux (Blanchard et Diamond, Shimer, Elsby, Hobijn et Şahin, Bowlus et Robin, Fields sur marchés du travail duaux).
+- **Liste de références sans synthèse.** Parade : organiser par thème (théorie de la recherche d'emploi, marché dual, méthodes, résultats empiriques) et finir par ce qui manque et que tu apportes.
+- **Citer des sources non vérifiées.** Parade : vérifier chaque référence, n'inventer aucune citation, noter les références dès que tu les lis.
+- **Absence de cadre théorique.** Parade : un petit cadre suffit (modèle de recherche d'emploi, marché dual formel/informel, arbitrage entre participation et chômage) pour justifier le choix des covariables et interpréter les signes.
+
+---
+
+## 3. Données et construction de la base
+
+C'est la zone où il y a le plus de problèmes.
+
+**Appariement des vagues**
+- Identifiant non unique ou mal construit (ménage renuméroté, numéro d'ordre décalé).
+- Faux appariements : deux personnes différentes fusionnées. Parade : contrôle de cohérence sexe/âge, de la relation au chef de ménage.
+- Individus qui apparaissent deux fois ou doublons.
+
+**Panel rotatif**
+- Schéma de rotation mal compris : tu compares des vagues qui ne se chevauchent pas.
+- Très peu d'individus appariés (ton cas) : effectifs insuffisants pour certains croisements.
+- Intervalles inégaux entre vagues, qui rendent les transitions non comparables.
+
+**Variables**
+- **Questionnaire modifié entre vagues** : définition ou modalités différentes, variables renommées ou recodées.
+- **Valeurs manquantes** et non-réponses partielles (revenu, diplôme, heures travaillées).
+- **Valeurs aberrantes ou incohérentes** (âge, heures, durée de chômage impossible).
+- **Population de référence** : mauvais choix du seuil d'âge, inclusion des élèves, étudiants, retraités.
+- **Définition des statuts** : la recherche d'emploi et la disponibilité sont-elles bien mesurées ? Le halo du chômage est-il identifiable ? Où classer l'aide familiale ou l'agriculture de subsistance ? Une main-d'œuvre agricole saisonnière se retrouve facilement mal classée.
+
+**Pondérations**
+- Poids absents, ou un seul poids transversal sans poids longitudinal.
+- Poids différents selon la vague, difficulté de choisir lequel utiliser.
+- Plan de sondage non déclaré, d'où des erreurs standards trop petites (oubli de la clusterisation et de la stratification).
+
+**Parade générale** : un **journal de nettoyage** (chaque décision, chaque observation supprimée et pourquoi), un tableau d'attrition de l'échantillon (de N brut à N final, étape par étape), et un script reproductible dès le début.
+
+---
+
+## 4. Matrices de transition
+
+- **Effectifs trop faibles** dans certaines cellules (par exemple chômeurs de sexe féminin en milieu rural), d'où des proportions instables. Parade : regrouper, montrer les effectifs, intervalles de confiance.
+- **Biais d'agrégation temporelle** (transitions manquées entre deux vagues).
+- **Erreur de classification** qui gonfle les transitions, surtout chômage ↔ inactivité.
+- **Mauvaise lecture de la matrice** : confondre probabilités par ligne et par colonne, ou oublier que la diagonale reflète la persistance.
+- **Comparaison de matrices d'intervalles différents** (trimestrielle contre annuelle).
+- **Hypothèse de Markov homogène** non vérifiée : la transition ne dépend peut-être pas que du statut présent (dépendance de durée, hétérogénéité). Parade : tester ou au moins discuter.
+- **Saisonnalité** : les transitions du secteur agricole varient selon la saison de l'enquête, et la comparaison entre vagues de saisons différentes est trompeuse.
+- **Population non stationnaire** : les entrants (jeunes) et les sortants (retraités, décès) modifient la composition.
+
+---
+
+## 5. Modèles multinomiaux
+
+- **Choix de la spécification** : un modèle par statut de départ ou un modèle unique ? Sans justification, le jury le remettra en cause.
+- **Catégories rares** : si peu d'individus passent de l'emploi à l'inactivité, le modèle ne converge pas ou donne des estimations non fiables (séparation quasi parfaite).
+- **Hypothèse IIA** violée (logit multinomial). Parade : tests de Hausman-McFadden et Small-Hsiao (instables en pratique, à interpréter avec prudence), logit emboîté, probit multinomial, ou justifier par la structure des alternatives.
+- **Endogénéité** : l'éducation, le statut matrimonial ou la taille du ménage peuvent être déterminés conjointement avec le statut d'activité. Parade : utiliser des variables mesurées **avant** la transition (vague initiale) et nuancer les interprétations causales (on parle d'associations).
+- **Multicolinéarité** (âge et âge², éducation et statut du chef de ménage).
+- **Surparamétrisation** avec un petit échantillon : trop de covariables.
+- **Interprétation des coefficients** : donner des effets marginaux, pas les coefficients bruts.
+- **Hétérogénéité non observée** et **effets fixes** impossibles à estimer avec peu de répétitions par individu.
+- **Dépendance d'état initiale** (problème des conditions initiales) : le statut au départ est lui-même corrélé aux caractéristiques inobservées.
+- **Convergence numérique** : problème d'optimisation, valeurs de départ, séparation.
+- **Qualité d'ajustement mal rapportée** : pseudo-R² mal interprété ; préférer le taux de bonne classification, les probabilités prédites et les courbes de calibration.
+- **Dépendance entre observations** : plusieurs transitions du même individu (panels empilés) ou du même ménage, d'où la nécessité d'erreurs standards clusterisées.
+
+---
+
+## 6. Attrition
+
+- **Confusion entre rotation planifiée et attrition.** Traiter une sortie programmée comme une perte alimente de faux résultats.
+- **Attrition informative** (liée au statut), qui biaise toute l'analyse.
+- **Modèle d'attrition faible** : peu de variables explicatives disponibles, donc l'IPW corrige mal.
+- **Poids IPW extrêmes** (probabilités proches de 0) qui rendent les estimations instables. Parade : tronquer ou stabiliser les poids, vérifier leur distribution.
+- **Attrition sur inobservables** : impossible à corriger sans hypothèse forte. Parade : analyse de sensibilité, bornes de Manski.
+- **Absence d'information sur les raisons de sortie** (refus, déménagement, absence) : regarder si la base contient un code de résultat de l'interview.
+
+---
+
+## 7. Analyse de survie
+
+- **Variables de durée absentes** : la base ne donne que les statuts par vague. Parade : survie en temps discret (voir plus haut).
+- **Censure à droite abondante** (fenêtre courte).
+- **Troncature à gauche** non traitée (échantillon de stock), d'où un biais vers les durées longues.
+- **Début d'épisode inconnu** ou mal déclaré (erreur de mémoire, arrondi des durées : tout le monde déclare 6 mois, 12 mois).
+- **Ex æquo** nombreux (durées discrètes), qui posent problème au modèle de Cox. Parade : méthode d'Efron.
+- **Hypothèse de risques proportionnels** violée.
+- **Censure informative** (liée à l'attrition).
+- **Risques concurrents** ignorés : traiter la sortie vers l'inactivité comme une simple censure biaise la probabilité de sortie vers l'emploi.
+- **Épisodes multiples** par individu : non-indépendance. Parade : erreurs robustes clusterisées.
+- **Faible nombre d'événements** : règle pratique, au moins 10 événements par covariable pour un modèle de Cox. Sinon, réduire les covariables.
+- **Covariables dépendantes du temps** mal gérées (une variable qui change pendant l'épisode).
+- **Incohérence avec les modèles multinomiaux** : les deux parties doivent partager les mêmes définitions de statuts et d'échantillon.
+
+---
+
+## 8. Outils et programmation
+
+- **Maîtrise insuffisante du logiciel** au moment de passer aux modèles (Stata `svy` et `margins`, R `survey` et `survival`, Python `lifelines`).
+- **Code non reproductible** : manipulations manuelles, chemins absolus, pas de graine aléatoire fixée.
+- **Perte de travail** : pas de sauvegarde ni de versionnage. Utiliser Git ou au minimum des copies datées.
+- **Incompatibilités entre outils** : un binôme code en Stata, l'autre en R. Décider tôt d'un outil commun ou d'un format d'échange (fichier .csv ou .dta propre).
+- **Résultats non reproduits par le binôme** : chacun doit pouvoir relancer le code de l'autre de bout en bout.
+- **Grosses bases lentes** : prévoir de sauvegarder des versions intermédiaires.
+
+---
+
+## 9. Interprétation et discussion
+
+- **Causalité abusive** : tes modèles estiment des associations conditionnelles, pas des effets causaux.
+- **Sur-interprétation** de différences non significatives.
+- **Significativité statistique contre significativité économique** : un effet significatif mais minuscule n'a pas d'intérêt politique.
+- **Ne pas relier aux faits stylisés** du marché du travail sénégalais (informalité, rôle de la famille, agriculture).
+- **Résultats contre-intuitifs** non expliqués (par exemple, un diplôme qui ne réduit pas la persistance du chômage). Parade : chercher une explication (chômage d'attente des diplômés, rationnement dans l'emploi formel) et vérifier d'abord qu'il ne s'agit pas d'une erreur de codage.
+- **Généralisation excessive** : tes résultats valent pour la période et la population de l'enquête.
+- **Biais de sélection de l'échantillon apparié** mal reconnu.
+- **Résultats contradictoires entre méthodes** (matrices, multinomial, survie). Parade : les confronter honnêtement et expliquer les différences par les hypothèses de chaque méthode.
+
+---
+
+## 10. Rédaction, forme et gestion du projet
+
+- **Document trop descriptif** : liste de tableaux sans fil conducteur. Chaque tableau doit servir un argument.
+- **Trop de technique, pas assez d'économie** (ou l'inverse). L'ISE attend les deux.
+- **Tableaux et graphiques illisibles** : sources non indiquées, notes absentes (poids utilisés, population, seuils de significativité), échelles trompeuses.
+- **Incohérences** entre le texte, les tableaux et les annexes (effectifs qui changent d'une section à l'autre).
+- **Notation et définitions non homogènes** entre les deux rédacteurs.
+- **Plagiat involontaire** ou paraphrase trop proche. Citer systématiquement.
+- **Dépassement de la limite de pages**, annexes mal utilisées.
+- **Manque de temps sur la fin** : conclusion et relecture bâclées. Prévoir un calendrier avec des jalons (données, descriptif, modèles, rédaction, relecture) et une marge d'au moins quelques jours avant la date de rendu.
+
+---
+
+## 11. Conclusion et recommandations
+
+- **Conclusion qui répète le résumé** sans répondre à la question de recherche.
+- **Recommandations de politique économique déconnectées des résultats** (par exemple, « il faut créer des emplois » sans lien avec tes estimations). Chaque recommandation doit s'appuyer sur un résultat précis.
+- **Limites cachées** : les lister explicitement (attrition, erreur de mesure, panel court, causalité) est un signe de rigueur, pas de faiblesse.
+- **Pas de pistes d'extension** : mentionner ce qu'on ferait avec plus de données (modèle de Markov en temps continu, correction de classification, modèle de sélection, analyse par cohorte).
+
+---
+
+## Les 5 risques les plus probables pour toi (à surveiller en priorité)
+
+1. **Peu d'individus appariés** : effectifs faibles, donc incertitude élevée.
+2. **Absence de variables de durée** : la survie devra peut-être se faire en temps discret.
+3. **Attrition informative et poids longitudinaux** : choix et justification des pondérations.
+4. **Erreur de classification chômage ↔ inactivité** : transitions gonflées.
+5. **Gestion du temps en binôme**, surtout le nettoyage des données qui prend toujours plus de temps que prévu.
+
+---
+
+## Ce que tu peux faire dès maintenant sans la base
+
+- Lire le **rapport méthodologique de l'ENES** et le **questionnaire** (disponibles sur le site de l'ANSD, à vérifier) pour comprendre le plan de sondage et la rotation.
+- Rédiger la **revue de littérature** et la **partie méthodologie** (hypothèses, définitions, spécifications).
+- Écrire et tester ton **code sur une base simulée ou une autre enquête en panel** pour être prêt quand la vraie base arrive.
+- Préparer les **gabarits de tableaux** (matrice de transition, tableau d'attrition, tableau des effets marginaux).
+
+Si tu veux, je peux maintenant te proposer **un calendrier de travail en binôme** ou **un plan détaillé du document avec le contenu de chaque section**.
