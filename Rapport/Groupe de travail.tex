@@ -1,0 +1,684 @@
+\documentclass[a4paper, oneside, 12pt, openany]{book}
+
+%%%%%%%%%%%%%%%%%% Les différents packages %%%%%%%%%%%%%%%%%%%%%%%%%%%%	 
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage{layout}
+\usepackage[left=2.5cm, bottom=2.5cm, right=2.5cm, top=2.5cm]{geometry}
+
+\renewcommand{\baselinestretch}{1.3}  % Interlignes
+
+\usepackage[babel=true,kerning=true]{microtype} % pr utiliser certains caractères spéciaux
+\usepackage[most]{tcolorbox} % Pour 
+\usepackage[tight]{shorttoc} %pour creer le sommaire
+\usepackage[toc,page]{appendix}  % Pour les annexes
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{bookman}
+\usepackage{charter}
+\usepackage{libertine}
+\usepackage{lmodern}
+\usepackage{mathpazo}
+\usepackage{mathptmx}
+\usepackage{newcent}
+\usepackage{comment}
+
+
+
+
+\usepackage{booktabs}
+\usepackage{color}
+\usepackage{colortbl}
+\usepackage{eso-pic}
+\usepackage{eurosym}
+\usepackage{fancybox}
+\usepackage{fancyhdr}
+\usepackage{float} % Pour fixer les graphiques
+\usepackage{fourier-orns}
+\usepackage{graphicx}
+\usepackage{lettrine}
+\usepackage{lipsum}
+\usepackage{listings}
+\usepackage{lscape}% pour mettre des tableaux en paysage %  pr tourner un tableau trop large
+\usepackage{mathrsfs}
+\usepackage{moreverb}
+\usepackage{multirow}
+\usepackage{pifont} % Pour le chargement des puces spéciales
+\usepackage{setspace}
+\usepackage{soul}
+\usepackage{tikz, pgf}
+\usepackage{titletoc}
+\usepackage{ulem}
+\usepackage{varwidth} % Pour les tcolorbox spéciales
+\usepackage{verbatim}
+\usepackage{wrapfig}
+\usepackage{varwidth}
+\usepackage{xcolor}
+\usetikzlibrary{calc}
+\usepackage[explicit]{titlesec}
+\usepackage{pgfornament} % Pour les ornements
+\usepackage{indentfirst} % Pour les indentations
+%\usepackage{enumitem} 
+%\setlist[enumerate]{wide = 0pt, leftmargin=*}
+\usepackage{enumitem}
+
+\usepackage[hyphens]{url} % Pour des césures correctes dans les URLs
+\usepackage[pdfauthor = {{Prénom Nom}}, pdftitle = {{Titre
+document}}, pdfstartview = Fit, pdfpagelayout =
+SinglePage, pdfnewwindow = true, bookmarksnumbered =
+true, breaklinks, colorlinks, linkcolor = red, urlcolor=black, citecolor = cyan!40!black, linktoc = all]{hyperref} %
+
+%***************************
+\usetikzlibrary{matrix}
+
+
+\usepackage[T1]{fontenc} % permet de s'adopter au codage standard de caractÃÂÃÂ¨re T1
+
+%% Identité document 
+\author{Eyawè Jean-Luc BATABATI}
+%%
+\setcounter{secnumdepth}{5}
+\setcounter{tocdepth}{5}
+
+%% Librairies
+\usetikzlibrary{shadows.blur}
+\usetikzlibrary{calc}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+%% Couleurs :
+\definecolor{tcbcol@back}{RGB}{0,0,0} % ou une autre couleur
+
+\definecolor{bleu}{RGB}{51,204,204}
+\definecolor{bostonuniversityred}{rgb}{0.28, 0.02, 0.03}
+\definecolor{themeTeal}{RGB}{0,153,153}
+
+
+
+%\definecolor{monbleu}{RGB}{7, 47, 140}
+
+\definecolor{monbleu}{RGB}{0, 102, 102}%{0,100,100}
+\definecolor{mybluei}{RGB}{0, 153, 153}
+\definecolor{myblueii}{RGB}{0, 102, 102}
+
+
+%\definecolor{monbleu}{RGB}{0, 100, 100}%{0,100,0}
+%\definecolor{mybluei}{RGB}{0,90,90}
+%\definecolor{myblueii}{RGB}{0,110,110}
+
+%% Nouvelles commandes :
+
+%%% La ligne utilisée dans tout le document
+\newcommand{\myLine}[3][monbleu]{\textcolor{#1}{\rule{#2}{#3}}}
+%\renewcommand{\hrule}{\textcolor{monbleu}{\rule{16cm}{0.2cm}}}
+%%% Lettrine pour le premier mot de l'introduction et de la conclusion
+\renewcommand{\LettrineFontHook}{\color{monbleu}}
+%%% Changement de la mise en forme du titre de la table des matières
+\addto\captionsfrench{\renewcommand{\contentsname}{ Table des matières}}
+%%% Changement de la mise en forme du titre de la liste des figures
+\addto\captionsfrench{\renewcommand{\listfigurename}{Liste des Figures}}
+%%% Changement de la mise en forme du titre de la liste des tableaux
+\addto\captionsfrench{\renewcommand{\listtablename}{Liste des tableaux}}
+%%% Changement de la mise en forme du titre de la bibliographie
+\addto\captionsfrench{\renewcommand{\bibname}{Bibliographie}}
+
+%% Mise en forme du document :
+
+%%% Parties :
+\makeatletter
+\def\@part[#1]#2{%
+    \ifnum \c@secnumdepth >-2\relax
+      \refstepcounter{part}%
+      \addcontentsline{toc}{part}{\thepart\hspace{1em}#1}%
+    \else
+      \addcontentsline{toc}{part}{#1}%
+    \fi
+    \markboth{}{}%
+  \reset@font
+  \parindent \z@ 
+  \vspace{-5cm}%
+  \vspace*{10\p@}%
+  \hbox{%
+    \vbox{%
+      \hsize=7mm%
+      \begin{tabular}{@{}p{7mm}@{}}
+        \makebox[7mm]{\color{monbleu}\scshape\strut\small\partname}\\
+        \makebox[7mm]{\cellcolor{monbleu}\Huge\color{white}\bfseries\strut\thepart\rule[-4cm]{0pt}{4cm}}%
+      \end{tabular}%
+  \makebox(0,0){\color{monbleu}{\put(-10,-100) {\fbox{\phantom{\rule[-4cm]{7mm}{4cm}}}}}}
+}%
+\kern-2pt
+\vbox to 0pt{
+\tabular[t]{@{}p{1cm}p{\dimexpr\hsize-2.1cm}@{}}\myLine[monbleu]{15cm}{2pt}
+& \color{monbleu}\huge\itshape\rule{0pt}{1.5\ht\strutbox}#1\endtabular}
+}
+\cleardoublepage
+}
+
+
+
+\newcommand\ChapterFont{\rmfamily\selectfont\huge}
+\newcommand\SectionFont{\bfseries\rmfamily\selectfont\Large}
+
+ \titleformat{\chapter}[display]
+ {\normalfont\ChapterFont\huge\color{myblueii}}
+ {}
+ {0pt}
+ {\parbox[b]{0pt}{\mbox{}}%
+    \parbox[b]{70 pt}{\colorbox{mybluei}{%
+            \parbox[b][75pt][t]{75pt}{\centering%
+                \color{white}%
+                {\itshape\rmfamily\small\chaptertitlename}%
+                \vfill{\fontsize{70}{70}\selectfont\thechapter}%
+            }% 
+        }%
+    }\hspace{30pt}%
+    \parbox[b]{\dimexpr\textwidth}{%
+        \raggedright\bfseries#1\vskip0pt%
+    }%
+ }
+
+\titleformat{name=\chapter,numberless}[display]
+ {\normalfont\selectfont\huge\center\color{myblueii}}
+ {}
+ {0pt}
+ {\parbox[b]{70pt}{\mbox{}}%
+    \hspace{15pt}%
+    \parbox[b]{\dimexpr\textwidth-15pt}{%
+        \raggedright\bfseries#1\vskip6pt%
+    }%
+ }
+ \titleformat{\section}
+ {\normalfont\small\sffamily\SectionFont\color{myblueii}}
+ {\colorbox{mybluei}{%
+        \parbox[c][16pt][c]{40pt}{%
+            \centering\textcolor{white}{\SectionFont\Large\rmfamily\thesection}%
+        }%
+    }%
+ }
+ {1em}
+ {#1}
+ [\vspace{-0.755\baselineskip}%
+ \color{myblueii}\hspace*{\dimexpr40pt+2\fboxsep\relax}%
+ \rule{\dimexpr\textwidth-40pt-2\fboxsep\relax}{1pt}%
+ ]
+ 
+ %%% Sous-sections :
+
+
+	
+ \usepackage{amsmath, amsthm, amssymb, amsfonts, enumerate, dlfltxbcodetips}
+ \renewcommand{\qedsymbol}{$\blacksquare$}
+ 
+
+
+%%% Pour changer le style des chapitres auxquelles on a enlevé les numérotations et les soulignés
+\def\@makeschapterhead#1{%
+\vspace*{10\p@}%
+{\parindent \z@ 
+{\raggedleft \reset@font
+ \scshape \vphantom{\@chapapp{} \thechapter}\par\nobreak}%
+\par\nobreak \color{myblueii} % Ajout de color ici
+\vspace*{30\p@}
+\interlinepenalty\@M
+{\raggedright \Huge \bfseries #1}%
+\par\nobreak
+\hrulefill
+\par\nobreak
+\vskip 10\p@
+ }}
+
+%% Affichage de la mini table des matières des chapitres
+
+\newcommand{\minitoc}{%
+	\startcontents[chapters]
+	\printcontents[chapters]{}{1}{\noindent{\color{monbleu}\rule{\textwidth}{2pt}}\par\medskip}
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%	
+	% Entêtes et Pieds de pages dans le corps document :
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%	
+% Entêtes et Pieds de pages dans le corps document :
+\renewcommand\headrule{\myLine[monbleu]{7cm}{2pt}
+	\raisebox{-2.1pt}[10pt][10pt]{\quad\color{monbleu}\decofourleft\color{monbleu}\decotwo\decofourright\quad}\myLine[monbleu]{7cm}{2pt}}
+\fancyhead[L]{}
+\fancyhead[R]{}
+%\fancyhead[C]{}
+\fancyhead[C]{\MakeLowercase{\leftmark}}
+
+
+\pagenumbering{arabic} % pagination en français
+\setcounter{page}{1} % réinitialiser le numéro des pages
+\renewcommand{\footrule}{\myLine[monbleu]{16cm}{2pt}}
+\fancyfoot[C]{\footnotesize \itshape Jacques ILLY et Jean-Luc BATABATI, ISE 3e année \hspace{3cm}\textbf{ \thepage}}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%Définition des tcolorbox
+
+%%% Title box
+\newtcolorbox{titlebox}[2][]{enhanced,
+	before skip=2mm, after skip=2mm,
+	colback=black!5!white,colframe=black!50!white,boxrule=1pt,
+	attach boxed title to top center={xshift=1mm,yshift*=1mm-\tcboxedtitleheight},
+	varwidth boxed title*=-3cm,
+	boxed title style={frame code={
+		\path[fill=tcbcol@back!30!black]
+		([yshift=-1mm,xshift=-1mm]frame.north west)
+		 arc[start angle=0,end angle=180, radius=1mm]
+	 	([yshift=-1mm,xshift=1mm]frame.north east)
+ 		 arc[start angle=180, end angle=0,radius=1mm];
+ 	 	\path[left color=tcbcol@back,right color=tcbcol@back!60!black,
+ 	 	 middle color=tcbcol@back!80!black]
+  	 	([xshift=-2mm]frame.north west) -- ([xshift=2mm]frame.north east)
+   		[rounded corners=1mm]-- ([xshift=1mm,yshift=-1mm]frame.north east)
+   		-- (frame.south east) -- (frame.south west)
+   		-- ([xshift=-1mm,yshift=-1mm]frame.north west)
+   		[sharp corners]-- cycle;
+   		},interior engine=empty,
+   		},
+   	fonttitle=\bfseries,
+   	title={#2},#1}
+   	
+   	
+% =====  Environment Tcolorbox : "ENCADRE et TEST"  ======================
+%%% TEST
+\newtcolorbox[auto counter,number within=chapter]{thm}[1][]{%
+	colback=monbleu!10!white,colframe=myblueii!20!white,fonttitle=\bfseries,coltitle=black,
+	toprule=3pt,
+	leftrule=2pt,
+	rightrule=2pt,
+	titlerule=0pt,
+	title= Test d'hypothèse} 
+
+
+
+%%% Pour les formules maths
+  
+\tcbset{colframe=monbleu!75!black,colback=white}
+
+%%% Encadrés
+
+\newtcolorbox{encadre}[1]{colback=monbleu!5!white, colframe=monbleu!75!black}
+
+%%% Boxe introduction de chapitres 
+
+\newtcolorbox{miniintrobox}{enhanced jigsaw, colframe=monbleu!50!white, colback=monbleu!10!white, breakable, before skip=10pt, after skip=10pt}
+
+
+\begin{document}
+
+	% Page de garde
+	
+	\begin{titlepage}
+	\thispagestyle{empty}
+	\begin{tikzpicture}[remember picture, overlay]
+		\draw[monbleu,line width=10mm] (current page.south east) rectangle (current page.north west); % rectangle sur toute la page
+		\node at ($(current page.north)+ (0cm,-2cm)$){ \large\bf République du Sénégal};
+
+		\node at ($(current page.north)+ (0cm,-3cm)$){ \bf \scriptsize Un peuple - Un but - Une foi};
+		
+		
+		\node at ($(current page.north)+ (0cm,-5cm)$){ \begin{minipage}{16cm}\bf \centering Ministère de l’Economie, des Finances et du Plan
+ (MEFP)\end{minipage}};
+		
+		\node at ($(current page.north)+ (0cm,-5cm)$){ \begin{minipage}{16cm}\bf  \end{minipage}};
+		
+		\node at ($(current page.north)+ (0cm,-10cm)$){ \begin{minipage}{16cm}\bf \centering Agence nationale de la Statistique et de la Démographie (ANSD) \end{minipage}};
+		
+		
+		\node at ($(current page.north)+ (0cm,-7.5cm)$){%
+			\includegraphics[scale=0.4]{Images/logo_ansd.jpg}%
+		};
+		
+		\node at ($(current page.north)+ (0cm,-12cm)$){%
+			\includegraphics[scale=0.27]{Images/logo_ensae.jpg}%
+		};
+		
+		\node at ($(current page.north)+ (0cm,-14cm)$){ \begin{minipage}{16cm} \centering \itshape Ecole nationale de la Statistique et de l'Analyse
+			économique Pierre Ndiaye (ENSAE) \end{minipage}};
+
+		
+		\node at ($(current page.north)+ (0cm,-18.5cm)$){
+			\begin{minipage}{15cm}\centering
+				\noindent\textcolor{themeTeal}{\rule{\linewidth}{0.6pt}}\par
+				\vspace{-3mm}
+				\colorbox{themeTeal}{\strut\hspace{6mm}{\small\bfseries\color{white}Groupe de travail}\hspace{6mm}}\par
+				\vspace{4mm}
+				{\Large\bfseries\itshape\color{themeTeal}Dynamique des statuts d'activité au Sénégal : estimation des probabilités de transition entre emploi, chômage et inactivité à partir des données de l'ENES\par}
+				\vspace{4mm}
+				\textcolor{themeTeal}{\rule{\linewidth}{0.6pt}}
+			\end{minipage}};
+		
+		\node at ($(current page.north)+ (-4.5cm,-23.5cm)$){ 
+			\begin{minipage}{15cm}\bf \centering 
+			\bf \onehalfspacing \centering \textcolor{monbleu}{Rédigé par:}\\ { Jacques ILLY  }\\
+				{ Jean-Luc BATABATI   }\\
+			 \textcolor{bostonuniversityred}{\normalfont\itshape Elèves Ingénieurs Statisticiens Economistes}
+			\end{minipage}};
+		
+		\node at ($(current page.north)+ (4.5cm,-23.5cm)$){ \begin{minipage}{15cm}
+			\bf \onehalfspacing\centering \textcolor{monbleu}{Sous la supervision de :}\\ {M. Malick SALL} \\ \textcolor{bostonuniversityred}{\normalfont\itshape Ingénieur Statisticien Economiste} \\ 
+			\end{minipage}};
+		
+		
+	
+		
+	\iffalse
+	
+		\node at ($(current page.north)+ (0cm,-22cm)$){ 
+			\begin{minipage}{15cm}\bf \centering 
+			\bf \onehalfspacing \centering \textcolor{monbleu}{Rédigé par:}\\ { Eyawè Jean-Luc BATABATI  }\\ 
+			\bf \onehalfspacing \centering  { Autre membre }\\  \textcolor{bostonuniversityred}{\normalfont\itshape Elèves Ingénieurs Statisticiens Economistes}
+			\end{minipage}};
+		
+		\node at ($(current page.north)+ (0cm,-25cm)$){ \begin{minipage}{15cm}
+			\bf \onehalfspacing\centering \textcolor{monbleu}{Sous la supervision de :}\\ {Profresseur} \\ \textcolor{bostonuniversityred}{\normalfont\itshape Ingénieur Statisticien Economiste} \\ 
+			\end{minipage}};
+\fi
+	
+		
+		
+
+		
+		\node at ($(current page.north)+ (0cm,-28cm)$){ 
+			\begin{minipage}{6cm}\bf \centering 
+				\tcbset{enhanced, colback=bleu!5!white, sharp corners, boxrule=1pt, colframe=myblueii!75!black}
+				\begin{tcolorbox}[drop lifted shadow]
+					\centering Janvier 2027
+				\end{tcolorbox}
+			\end{minipage}};
+		
+	\end{tikzpicture}
+	\end{titlepage}
+	
+
+
+	
+	
+
+\newpage
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+	
+	%%%%%%%%%%%%% Décharge
+	\chapter*{Décharge}	
+	%\addcontentsline{toc}{chapter}{Décharge} 
+	\vspace{5cm}
+	
+	 	\begin{miniintrobox}
+			 L'Agence nationale de la Statistique et de la Démographie (ANSD) et l’Ecole nationale de la Statistique et de l’Analyse économique Pierre NDIAYE (ENSAE) n’entendent donner aucune approbation ni improbation aux opinions émises dans ce document. Ces opinions doivent être considérées comme propres aux auteurs. 
+		\end{miniintrobox}
+
+\newpage
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+	%%%%%%%%%%%%% Avant-propos
+	\chapter*{Avant-propos}
+	\addcontentsline{toc}{chapter}{Avant-propos}
+
+\newpage
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+	%%%%%%%%%%%%% Remerciements
+	\chapter*{Remerciements}
+	\addcontentsline{toc}{chapter}{Remerciements}
+
+\newpage
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+		
+%%%%%%%%%%%%%%%% SOMMAIRE 
+
+\hypersetup{hidelinks} % Sommaire en "noir"
+
+\phantomsection
+\addcontentsline{toc}{chapter}{Sommaire}
+\shorttableofcontents{Sommaire}{0}
+
+
+%\shorttableofcontents{Sommaire}{0} % sommaire avec profondeur de numérotation de 1 (chapitres et sections)
+%	\addcontentsline{toc}{chapter}{Sommaire}
+
+	\newpage
+	
+%%%%%%%%%%%%%%%%%%%% LISTE DES ILLUSTRATIONS
+	\listoffigures
+	\addcontentsline{toc}{chapter}{Liste des figures}
+	
+
+	\newpage
+	
+%%%%%%%%%%%%%%%%%%%% LISTE DES TABLEAUX
+
+	\listoftables 
+	\addcontentsline{toc}{chapter}{Liste des tableaux}
+	
+
+	\newpage
+	
+	\chapter*{Tables des sigles et abréviations}
+		\addcontentsline{toc}{chapter}{Sigles et Acronymes} % ajouter à la table des matières 
+			\vspace{1cm}
+\begin{tabular}{l|l}
+    \toprule
+    \toprule
+ANSD & Agence nationale de la Statistique et de la Démographie \\
+
+&  \\
+ENSAE &Ecole nationale de la Statistique et de l'Analyse économique Pierre NDIAYE \\
+&  \\
+ISE & Ingénieur Statisticien Economiste\\
+&	\\
+
+    \bottomrule 
+    \bottomrule
+    \end{tabular}
+	\newpage
+	
+	
+	\mainmatter
+
+\chapter*{Introduction générale}
+\addcontentsline{toc}{chapter}{Introduction générale}
+\fancyhead[C]{\color{monbleu}INTRODUCTION GÉNÉRALE}
+
+Le marché du travail occupe une place importante dans les enjeux de développement économique et social du Sénégal. L'accès à un emploi constitue en effet une source essentielle de revenus pour les individus et leurs ménages. Cependant, cet accès reste difficile pour une partie importante de la population, notamment les jeunes et les personnes vivant en milieu rural, et l'emploi qui existe est le plus souvent informel. D'après l'Organisation Internationale du Travail (OIT), qui s'appuie sur l'enquête harmonisée sur les conditions de vie des ménages (EHCVM), 95,1 \% des travailleurs occupaient un emploi informel en 2022, et la proportion dépasse 98 \% chez les jeunes travailleurs. Les résultats de l'Enquête nationale sur l'emploi au Sénégal (ENES), réalisée chaque trimestre par l'Agence nationale de la statistique et de la démographie (ANSD), permettent de mieux apprécier cette situation.
+
+Au deuxième trimestre 2026, le taux d'activité des personnes âgées de 15 ans et plus s'établissait à 55,9 \%, tandis que le taux d'emploi était de 41,4 \% (ANSD, 2026). Sur la même période, le chômage au sens élargi atteignait 19,1 \%, contre 3,2 \% selon la définition stricte du Bureau international du Travail (BIT). L'écart entre les deux mesures tient aux personnes sans emploi qui ne remplissent pas tous les critères du BIT, notamment la recherche active d'un emploi.
+
+Ces difficultés ne touchent pas toutes les catégories de la population de la même façon. Au deuxième trimestre 2026, le chômage élargi atteignait 29,2 \% en milieu rural, contre 12,6 \% en milieu urbain. Il était aussi plus élevé chez les jeunes de 15 à 34 ans (23,5 \%) que chez les adultes (14,7 \%). Parmi les 15-24 ans, 35,3 \% étaient en situation de NEET, c'est-à-dire ni en emploi, ni en études, ni en formation, et cette proportion atteignait 40,4 \% chez les jeunes femmes. L'OIT arrive à la même conclusion avec une autre source et une autre tranche d'âge : en 2022, près de 60 \% des jeunes femmes rurales de 15 à 29 ans étaient NEET. Le travail indépendant occupe par ailleurs une place importante, puisque les travailleurs pour compte propre représentaient 59,8 \% des personnes occupées. Tous ces éléments montrent la diversité des situations sur le marché du travail sénégalais et les difficultés d'insertion de certaines catégories de la population.
+
+Toutefois, ces indicateurs décrivent le marché du travail à un moment donné. Ils ne disent pas ce que deviennent les individus d'une date à l'autre. Entre le deuxième trimestre 2025 et le deuxième trimestre 2026, le taux d'activité a légèrement reculé, le taux d'emploi est passé de 41,7\% à 41,4\% et le chômage élargi est resté quasiment stable, de 19,0\% à 19,1\% . Une telle stabilité peut cacher des mouvements importants dans les deux sens. Des chômeurs ont pu trouver un emploi pendant que d'autres perdaient le leur, et certains ont pu cesser de chercher et rejoindre l'inactivité. Un taux inchangé ne dit donc pas si ce sont les mêmes personnes qui restent au chômage ou si elles changent d'une période à l'autre. Pour le savoir, il faut suivre les mêmes individus dans le temps et regarder s'ils conservent leur statut, accèdent à l'emploi ou quittent la population active.
+
+Plusieurs travaux se sont intéressés à ces mouvements. Donovan, Lu et Schoellman (2023) ont harmonisé des enquêtes sur la force de travail à panel rotatif couvrant 80 millions de personnes dans 49 pays, et montrent que les flux de main-d'œuvre, comme le taux d'accès à l'emploi ou le taux de sortie de l'emploi, sont plus élevés dans les économies en développement. D'autres études estiment directement des probabilités de transition entre emploi, chômage et inactivité. Taşçı et Tansel (2005) calculent des probabilités de transition annuelles entre ces trois états à partir du panel de l'enquête turque sur la force de travail, par sexe, milieu de résidence et situation matrimoniale, puis estiment des logits multinomiaux pour en étudier les déterminants. Au Sénégal, les travaux disponibles sur le marché du travail portent surtout sur l'évolution des niveaux d'emploi et de chômage. L'exploitation des données longitudinales de l'ENES pour étudier les transitions individuelles semble encore peu documentée.
+
+C'est dans cette perspective que s'inscrit notre travail. Il s'appuie sur le caractère rotatif de l'ENES et mobilise les enquêtes de 2021 à 2023, ce qui permet de suivre une partie des individus sur deux transitions annuelles, de 2021 à 2022 puis de 2022 à 2023. Notre travail cherche ainsi à répondre à la question suivante : comment évoluent les statuts d'activité des individus au Sénégal et quels facteurs sont associés à leurs changements de statut entre emploi, chômage et inactivité ?
+
+\section*{Objectif général}
+\addcontentsline{toc}{section}{Objectif général}
+L'objectif général de cette étude est d'analyser les dynamiques individuelles de mobilité entre l'emploi, le chômage et l'inactivité au Sénégal à partir des données du panel rotatif de l'ENES.
+
+\section*{Objectifs spécifiques}
+\addcontentsline{toc}{section}{Objectifs spécifiques}
+De manière spécifique, il s'agira de :
+\begin{itemize}
+    \item décrire les caractéristiques sociodémographiques des individus suivis dans le panel ;
+    \item mesurer les probabilités de transition entre les différents statuts d'activité ;
+    \item identifier les caractéristiques individuelles et sociodémographiques associées à ces transitions ;
+    \item analyser l'attrition du panel et apprécier ses conséquences éventuelles sur l'estimation des probabilités de transition.
+\end{itemize}
+
+\section*{Hypothèses de recherche}
+\addcontentsline{toc}{section}{Hypothèses de recherche}
+Les hypothèses de recherche s'illustrent comme suit :
+\begin{itemize}
+    \item \textbf{H1 :} Pour chaque statut, la probabilité de le conserver d'une année à l'autre est supérieure à celle d'en changer ;
+    \item \textbf{H2 :} Un niveau d'instruction plus élevé est associé à une probabilité plus forte de passer du chômage ou de l'inactivité vers l'emploi ;
+    \item \textbf{H3 :} Les femmes passent plus souvent de l'emploi vers l'inactivité que les hommes ;
+    \item \textbf{H4 :} Les résidents ruraux passent plus souvent de l'emploi vers l'inactivité que les urbains ;
+    \item \textbf{H5 :} Les individus qui quittent le panel avant la fin du suivi prévu ont des caractéristiques différentes de ceux qui restent, notamment selon leur statut initial.
+\end{itemize}
+
+\section*{Intérêt de l'étude}
+\addcontentsline{toc}{section}{Intérêt de l'étude}
+Notre étude apporte un éclairage complémentaire aux travaux portant sur le marché du travail sénégalais. Alors que les analyses s'intéressent souvent à la situation de l'emploi, du chômage et de l'inactivité à travers des indicateurs observés à un moment donné, ce travail met l'accent sur les mouvements des individus entre ces différents statuts. Les données du panel rotatif de l'ENES permettent d'aborder les trajectoires individuelles et d'étudier des changements de situation qui ne sont pas visibles dans les analyses en coupe transversale. L'étude accorde aussi une attention particulière aux difficultés méthodologiques liées à l'exploitation d'un panel rotatif, notamment l'appariement des individus et l'attrition.
+
+\section*{Annonce du plan}
+\addcontentsline{toc}{section}{Annonce du plan}
+Pour mener à bien cette étude, le document est organisé en deux parties. La première est consacrée au cadre conceptuel et méthodologique. Le premier chapitre présente les principaux concepts liés aux statuts d'activité et fait le point sur les travaux théoriques et empiriques portant sur les transitions sur le marché du travail. Le deuxième chapitre décrit les données de l'ENES, la construction du panel à partir de l'appariement des ménages et des individus, les problèmes liés à l'attrition ainsi que les méthodes utilisées. La deuxième partie présente les résultats. Le troisième chapitre porte sur la description des individus suivis et l'estimation des probabilités de transition entre les statuts d'activité. Le quatrième chapitre analyse les facteurs associés à ces transitions et les conséquences éventuelles de l'attrition.
+
+\part{Cadre conceptuel et méthodologique}
+
+\chapter{Cadre conceptuel, théorique et revue empirique}
+\fancyhead[C]{\color{monbleu}CADRE CONCEPTUEL ET THÉORIQUE}
+
+\begin{miniintrobox}
+\lettrine[lines=1]{C}{e} chapitre présente le cadre conceptuel et théorique de l’étude. Il précise les définitions du BIT relatives aux statuts d’activité, expose les théories de la recherche d’emploi, du dualisme du marché du travail et du capital humain, puis synthétise les principaux résultats empiriques.
+\end{miniintrobox}
+\vspace{0.5cm}
+\myLine[monbleu]{\textwidth}{0.09cm}
+
+\section{Définitions des statuts d’activité selon le BIT}
+\textit{À compléter ultérieurement.}
+
+\section{Fondements théoriques}
+\subsection{Théorie de la recherche d’emploi}
+\textit{À compléter ultérieurement.}
+
+\subsection{Théorie du dualisme du marché du travail}
+\textit{À compléter ultérieurement.}
+
+\subsection{Théorie du capital humain}
+\textit{À compléter ultérieurement.}
+
+\section{Revue empirique}
+\textit{À compléter ultérieurement.}
+
+\chapter{Données et méthodologie}
+\fancyhead[C]{\color{monbleu}DONNÉES ET MÉTHODOLOGIE}
+
+\begin{miniintrobox}
+\lettrine[lines=1]{C}{e} chapitre décrit les données de l’ENES et les étapes de construction du panel. Il présente le traitement de l’attrition et la repondération, puis expose les méthodes mobilisées : matrices de transition, modèles multinomiaux et analyse de survie.
+\end{miniintrobox}
+\vspace{0.5cm}
+\myLine[monbleu]{\textwidth}{0.09cm}
+
+\section{Présentation des données de l’ENES}
+\textit{À compléter ultérieurement.}
+
+\section{Construction du panel longitudinal}
+\textit{À compléter ultérieurement.}
+
+\section{Attrition et repondération du panel}
+\textit{À compléter ultérieurement.}
+
+\section{Spécification des modèles}
+\subsection{Matrices de transition}
+\textit{À compléter ultérieurement.}
+
+\subsection{Modèle multinomial}
+\textit{À compléter ultérieurement.}
+
+\subsection{Analyse de survie}
+\textit{À compléter ultérieurement.}
+
+\part{Résultats et discussion}
+
+\chapter{Analyse descriptive des transitions entre statuts d’activité}
+\fancyhead[C]{\color{monbleu}ANALYSE DESCRIPTIVE}
+
+\begin{miniintrobox}
+\lettrine[lines=1]{C}{e} chapitre dressera le profil descriptif des transitions entre emploi, chômage et inactivité. Il présentera les statistiques descriptives et les matrices de transition, comparera les sous-groupes et examinera la saisonnalité à titre complémentaire.
+\end{miniintrobox}
+\vspace{0.5cm}
+\myLine[monbleu]{\textwidth}{0.09cm}
+
+\section{Statistiques descriptives}
+\textit{À compléter ultérieurement.}
+
+\section{Matrices de transition}
+\textit{À compléter ultérieurement.}
+
+\section{Comparaisons entre sous-groupes}
+\textit{À compléter ultérieurement.}
+
+\section{Saisonnalité des transitions (analyse complémentaire)}
+\textit{À compléter ultérieurement.}
+
+\chapter{Résultats des modèles et analyses de robustesse}
+\fancyhead[C]{\color{monbleu}RÉSULTATS DES MODÈLES}
+
+\begin{miniintrobox}
+\lettrine[lines=1]{C}{e} chapitre présentera les résultats des modèles multinomiaux, l’analyse de l’attrition et les corrections associées, puis ceux de l’analyse de survie. Des analyses de robustesse permettront d’évaluer la stabilité des résultats.
+\end{miniintrobox}
+\vspace{0.5cm}
+\myLine[monbleu]{\textwidth}{0.09cm}
+
+\section{Résultats des modèles multinomiaux}
+\textit{À compléter ultérieurement.}
+
+\section{Attrition : résultats et correction}
+\textit{À compléter ultérieurement.}
+
+\section{Analyse de survie des transitions}
+\textit{À compléter ultérieurement.}
+
+\section{Analyses de robustesse}
+\textit{À compléter ultérieurement.}
+
+\chapter{Discussion, limites et recommandations}
+\fancyhead[C]{\color{monbleu}DISCUSSION ET RECOMMANDATIONS}
+
+\begin{miniintrobox}
+\lettrine[lines=1]{C}{e} chapitre mettra les résultats en perspective au regard des cadres théorique et empirique. Il discutera les limites de l’étude et formulera des recommandations à partir des principaux enseignements.
+\end{miniintrobox}
+\vspace{0.5cm}
+\myLine[monbleu]{\textwidth}{0.09cm}
+
+\section{Discussion des résultats}
+\textit{À compléter ultérieurement.}
+
+\section{Limites de l’étude}
+\textit{À compléter ultérieurement.}
+
+\section{Recommandations}
+\textit{À compléter ultérieurement.}
+
+\chapter*{Conclusion générale}
+\addcontentsline{toc}{chapter}{Conclusion générale}
+\fancyhead[C]{\color{monbleu}CONCLUSION GÉNÉRALE}
+\textit{À compléter ultérieurement.}
+
+\newpage
+\renewcommand\headrule{\myLine[monbleu]{7cm}{2pt}
+\raisebox{-2.1pt}[10pt][10pt]{\quad\color{monbleu}\decofourleft\color{monbleu}\decotwo\decofourright\quad}\myLine[monbleu]{7cm}{2pt}}
+\fancyhead[L]{}
+\fancyhead[R]{}
+\fancyhead[C]{}
+\renewcommand\footrule{\myLine[monbleu]{0cm}{0pt}}
+\fancyfoot[L]{}
+\fancyfoot[R]{}
+\fancyfoot[C]{\thepage}
+\pagenumbering{roman}
+\setcounter{page}{13}
+
+\backmatter
+\begin{thebibliography}{9}
+\fancyhead[C]{\sc\color{monbleu}Bibliographie}
+\addcontentsline{toc}{chapter}{Bibliographie}
+\end{thebibliography}
+
+\chapter*{Annexes}
+\addcontentsline{toc}{chapter}{Annexes}
+\fancyhead[C]{\color{monbleu}ANNEXES}
+\textit{À compléter ultérieurement.}
+
+\tableofcontents
+
+\end{document}

@@ -1,0 +1,655 @@
+% =====================================================================
+%  Reproduction de "Presentation_Will.pdf" -- Beamer + TikZ
+%  Compiler avec XeLaTeX (2 passes) :  xelatex Presentation_Will.tex
+%  Polices recommandees : Montserrat pour les titres, Book Antiqua pour le corps.
+%  Toutes les coordonnees sont en pixels de la diapo d'origine (1456x819),
+%  origine en haut a gauche, y vers le bas.
+% =====================================================================
+\documentclass[aspectratio=169,11pt]{beamer}
+
+\usepackage{amsmath}
+\usepackage{tikz}
+\usetikzlibrary{calc,arrows.meta}
+\usefonttheme{serif}
+\usefonttheme{professionalfonts}
+
+% ---------------- Polices (celles du PDF d'origine, avec repli libre) ----------------
+% Book Antiqua -> repli Pagella ; Bookman Old Style / Bodoni MT -> repli Bonum ;
+% Calibri / Berlin Sans FB -> repli Carlito ; Verdana -> DejaVu Sans ; titres : Montserrat.
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage{fix-cm}
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{tgpagella}
+  \usepackage{tgheros}
+  \usepackage[bold]{montserrat}
+  \newcommand{\titlef}{\sffamily}
+  \newcommand{\bookman}{\rmfamily}
+  \newcommand{\bodoni}{\rmfamily}
+  \newcommand{\calibri}{\sffamily}
+  \newcommand{\berlin}{\sffamily}
+  \newcommand{\verd}{\sffamily}
+  \newcommand{\titletracking}{}
+\else
+  \usepackage{fontspec}
+  \usepackage{unicode-math}
+\setmainfont{TeX Gyre Pagella} % equivalent libre de Book Antiqua (remplacer par {Book Antiqua} si installee)
+\setmathfont{Latin Modern Math}
+\newfontfamily\titlef[BoldFont={Montserrat-Bold.otf}]{Montserrat}
+% Remplacer les familles ci-dessous par les polices d'origine si elles sont installees
+% (ex. \newfontfamily\calibri{Calibri}) ; ici : equivalents libres.
+\newfontfamily\bookman{TeX Gyre Bonum}
+\newfontfamily\bodoni{TeX Gyre Bonum}
+\newfontfamily\calibri{Carlito}
+\newfontfamily\berlin{Carlito}
+\newfontfamily\verd{DejaVu Sans}
+  \newcommand{\titletracking}{\addfontfeatures{LetterSpace=22}}
+\fi
+\let\latof\berlin
+\hyphenpenalty=10000 \exhyphenpenalty=10000 \tolerance=9999 \emergencystretch=3em
+\newcommand{\szl}[2]{\fontsize{#1}{#2}\selectfont}
+\newcommand{\sz}[1]{\dimen0=#1pt \multiply\dimen0 by 6 \divide\dimen0 by 5 \fontsize{#1}{\the\dimen0}\selectfont}
+
+% ---------------- Couleurs ----------------
+\definecolor{tealA}{HTML}{009999}
+\definecolor{tealD}{HTML}{006666}
+\definecolor{cyanL}{HTML}{33CCCC}
+\definecolor{navy}{HTML}{1F4A82}
+\definecolor{greyB}{HTML}{EAEAEA}
+\definecolor{yel}{HTML}{FFD64D}
+\definecolor{redA}{HTML}{C0504D}
+\definecolor{purA}{HTML}{8064A2}
+\definecolor{blueP}{HTML}{1E7BA4}
+\definecolor{greenP}{HTML}{00846A}
+\definecolor{blueN}{HTML}{0589BD}
+\definecolor{greenA}{HTML}{4FA88E}
+
+% ---------------- Mise en page Beamer ----------------
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{background canvas}{\color{white}\rule{\paperwidth}{\paperheight}}
+\setbeamersize{text margin left=0pt,text margin right=0pt}
+
+% Systeme de coordonnees en pixels (16cm/1456 = 0.010989cm)
+\tikzset{S/.style={remember picture,overlay,shift={(current page.north west)},
+  x=0.010989cm,y=-0.010989cm}}
+
+% ---------------- Macros ----------------
+\newdimen\pixelw \pixelw=0.010989cm
+% fond ondule tres clair
+\newcommand{\wave}{%
+ \fill[gray!10,opacity=.6] (0,560) .. controls (400,700) and (900,480) .. (1456,640) -- (1456,819) -- (0,819) -- cycle;
+ \fill[gray!8,opacity=.6] (0,120) .. controls (500,0) and (900,200) .. (1456,60) -- (1456,0) -- (0,0) -- cycle;}
+% numero de page
+\newcommand{\pn}[1]{\node[anchor=west,font=\sz{7},text=gray] at (38,795){#1};}
+% titre (a gauche) et titre centre
+\newcommand{\ttl}[3]{\node[anchor=west,text=tealA,font=\titlef\bfseries\sz{16}] at (#1,#2){#3};}
+\newcommand{\ttlc}[3]{\node[text=tealA,font=\titlef\bfseries\sz{16},align=center] at (#1,#2){#3};}
+% camembert : #4 = pourcentage de la 1re part (sens horaire depuis le haut)
+\newcommand{\pie}[6]{\begin{scope}[shift={(#1,#2)},yscale=-1]
+ \fill[#5] (0,0)--(90:#3) arc(90:{90-3.6*#4}:#3)--cycle;
+ \fill[#6] (0,0)--({90-3.6*#4}:#3) arc({90-3.6*#4}:-270:#3)--cycle;\end{scope}}
+
+% decor commun diapos 1 et 24
+\newcommand{\decorTitle}{%
+ \fill[tealA](0,0)rectangle(44,819);
+ \draw[line width=1.8pt,black!70](44,37)--(575,37)--(690,188);
+ \fill[black!70](690,188)circle(16);
+ % grand chevron droit
+ \fill[tealA](1088,411)--(1456,40)--(1456,780)--cycle;
+ \fill[white](1128,411)--(1456,80)--(1456,100)--(1148,411)--(1456,722)--(1456,742)--cycle;
+ }
+
+% ======================================================================
+\begin{document}
+
+% ---------------------------------------------------------------- 1
+\begin{frame}[plain]
+\begin{tikzpicture}[S]
+ \decorTitle
+ % image du bas : forme grise dans le chevron
+ \fill[tealA](1133,548)--(862,819)--(1405,819)--cycle;\fill[gray!25](1133,590)--(930,819)--(1340,819)--cycle;
+ \draw[line width=1.8pt,black](706,188)--(1305,188);
+ % logos (formes)
+ \draw[blue!70!black,line width=.8pt](760,37)rectangle(905,165);
+ \fill[blue!60!cyan](782,70)rectangle(797,118)(805,60)rectangle(820,118)(828,48)rectangle(843,118);
+ \node[blue!70!black,font=\titlef\sz{9}] at (832,142){ensae};
+ \fill[yel!80](940,90)..controls(990,20)and(1150,30)..(1215,70)..controls(1240,110)and(1180,150)..(1060,150)..controls(980,150)and(930,130)..cycle;
+ \node[green!45!black,font=\titlef\bfseries\sz{16}] at (1060,100){BAME};
+ \node[font=\sz{4},green!45!black] at (1050,138){Bureau d'analyses macro-économiques};
+ % titre
+ \node[font=\bodoni\bfseries\sz{15.5},align=center,text width=500\pixelw] at (330,128){Soutenance de fin\\d'étude};
+ % encadre titre
+ \draw[tealA,line width=1pt,rounded corners=22pt](80,280)rectangle(985,505);
+ \node[text=tealD,font=\bfseries\sz{12.5},align=center,text width=780\pixelw] at (532,392){Adoption de variétés améliorées et Efficience technique des producteurs de Niébé au Sénégal};
+ \node[font=\bodoni\bfseries\sz{12.5}] at (487,583){AMEDANOU Kokou William};
+ \draw[blue!60!black,line width=.4pt](137,612)--(873,612);
+ \node[font=\bodoni\itshape\sz{9.5}] at (513,657){Elève ingénieur des travaux statistiques en 4è année};
+ \fill[cyanL,rounded corners=4pt](370,703)rectangle(578,749);
+ \node[font=\sz{10}] at (474,726){Juillet 2023};
+\end{tikzpicture}
+\end{frame}
+
+% ---------------------------------------------------------------- 2
+\begin{frame}[plain]
+\begin{tikzpicture}[S]
+ \wave
+ \ttl{60}{78}{\sz{22}Contexte et Justification}
+ \node[font=\sz{10},align=center,text width=800\pixelw] at (487,215){VISION : \textbf{AUTOSUFFISANCE ALIMENTAIRE\\ ET SOUVERNAITE ECONOMIQUE}};
+ \draw[tealA,line width=.4pt](243,270)--(850,270);
+ \node[anchor=west,font=\sz{10}] at (38,325){Le Secteur Agricole au SENEGAL :};
+ \node[anchor=west,font=\sz{10}] at (38,395){-\ \ emploie {\color{tealA}50\%} de la population ;};
+ \node[anchor=west,font=\sz{10}] at (38,466){-\ \ contribue à hauteur de {\color{tealA}9,60\%} du PIB \textit{(ANSD,2019)}};
+ \draw[tealA,line width=.4pt](0,513)--(1000,513);
+ \node[anchor=west,font=\sz{10}] at (25,561){La crise Covid-19 + Les conflits Russo-Ukrainiens :};
+ \node[anchor=west,font=\sz{10},align=left,text width=900\pixelw] at (25,646){- La dépendance de notre agriculture aux produits importés\\\hspace*{2em}(Blé, Riz, Engrais,….) ;};
+ \node[anchor=west,font=\sz{10}] at (25,739){- La vulnerabilité de notre système de production agricole};
+ % panneau droit + image
+ \fill[tealA,rounded corners=26pt](1147,0)rectangle(1456,790);
+ \fill[gray!25,rounded corners=62pt](975,82)rectangle(1375,790);
+ \pn{2}
+\end{tikzpicture}
+\end{frame}
+
+% ---------------------------------------------------------------- 3
+\begin{frame}[plain]
+\begin{tikzpicture}[S]
+ \wave
+ \begin{scope}\clip(0,0)rectangle(1456,819);
+  \fill[gray!65](1560,410)ellipse(430 and 650);
+  \fill[tealD](1575,410)ellipse(420 and 635);
+ \end{scope}
+ \ttl{40}{90}{\sz{22}Contexte et Justification}
+ \node[anchor=west,font=\sz{10}] at (45,215){Avec une population grandissante :};
+ \node[anchor=west,font=\sz{10}] at (45,290){-\hspace{1.2em}Produire plus en termes de rendements et de régularité};
+ \node[anchor=west,font=\sz{10}] at (45,358){-\hspace{1.2em}Produire mieux en termes de qualité et diversité};
+ \draw[gray,line width=.3pt](5,410)--(875,410);
+ \node[font=\sz{14},text=tealD] at (330,472){\textbf{NIEBE,} {\color{black}\itshape\sz{10.5}Vigna unguiculata (L.) Walp}};
+ \node[anchor=west,font=\sz{10}] at (38,563){Ses Qualités :};
+ \node[anchor=west,font=\sz{10}] at (38,599){- Sa Richesse en Nutriments ({\sz{7}en protéines ( 25,00\%), en glucides, en vitamines (B1, B2, B6, B9, C}\,)};
+ \node[anchor=west,font=\sz{10}] at (38,635){- Légumineuse spécifiquement cultivables en Afrique ;};
+ \node[anchor=west,font=\sz{10}] at (38,671){- Réduire la dépendance par rapport aux autres produits importés};
+ \node[anchor=west,font=\sz{10}] at (38,706){- La récolte s'effectuant en une période de sécheresse au Sénégal};
+ % image : cercle a bordure jaune
+ \fill[yel](1195,395)circle(258);
+ \fill[gray!30](1195,395)circle(244);
+ \pn{3}
+\end{tikzpicture}
+\end{frame}
+
+% ---------------------------------------------------------------- 4
+\begin{frame}[plain]
+\begin{tikzpicture}[S]
+ \wave
+ \fill[tealA,rounded corners=6pt](0,480)rectangle(1456,819);
+ \ttlc{728}{95}{\sz{22}Problématique}
+ \draw[tealA,line width=1.2pt,rounded corners=6pt](315,202)rectangle(589,265);
+ \draw[tealA,line width=1.2pt,rounded corners=6pt](866,202)rectangle(1141,266);
+ \node[font=\bfseries\sz{8.5},text=tealD] at (452,233){PRODUIRE PLUS};
+ \node[font=\bfseries\sz{8.5},text=tealD] at (1003,234){PRODUIRE MIEUX};
+ \fill[white](452,537)circle(222)(1000,537)circle(222);
+ \fill[greyB](452,537)circle(208)(1000,537)circle(208);
+ % pictogrammes (formes simples)
+ \draw[line width=1pt](418,405)rectangle(484,470);
+ \fill(430,455)rectangle(437,468)(442,445)rectangle(449,468)(454,430)rectangle(461,468)(466,420)rectangle(473,468);
+ \fill(997,452)circle(24);
+ \node[white,font=\bfseries\sz{9}] at (997,452){\$};
+ \node[align=center,font=\bfseries\szl{14}{19}] at (452,588){EFFICIENCE\\[2pt]TECHNIQUE};
+ \node[align=center,font=\bfseries\szl{13}{12.5},text width=400\pixelw] at (1003,588){ADOPTION DE VARIETES AMELIOREES};
+ \node[white,font=\bfseries\sz{9.7}] at (728,795){Adoption des Variétés Améliorées et Efficience Technique des producteurs de Niébé au Sénégal};
+ \node[font=\sz{7}] at (42,43){4};
+\end{tikzpicture}
+\end{frame}
+
+% ---------------------------------------------------------------- 5
+\begin{frame}[plain]
+\begin{tikzpicture}[S]
+ \wave
+ \ttlc{648}{90}{\sz{22}Objectifs de l'étude}
+ \fill[greyB,rounded corners=14pt](50,222)rectangle(403,768);
+ \fill[tealA](226,238)circle(79);
+ \draw[white,line width=.8pt](226,238)circle(55)(226,238)circle(38)(226,238)circle(18);
+ \node[font=\szl{9}{14},align=center,text width=320\pixelw] at (228,552){Etudier les déterminants de l'adoption des variétés améliorées et d'évaluer sa relation avec l'efficience technique des producteurs de Niébé au Sénégal.};
+ \foreach \y/\n in {260/01,405/02,560/03,715/04}{\fill[greyB](553,\y)circle(60);
+   \node[font=\titlef\bfseries\sz{14},text=tealD] at (553,\y){\n};}
+ \node[anchor=west,font=\bfseries\sz{8.3},text width=800\pixelw] at (655,262){Identifier les determinants de l'adoption et de l'intensité D'utilisation des variétés améliorées de Niébé};
+ \node[anchor=west,font=\bfseries\sz{8.3}] at (652,408){Estimer la frontière de production maximale des producteurs};
+ \node[anchor=west,font=\bfseries\sz{8.3},text width=700\pixelw] at (655,560){Estimer le score d'efficience technique et\\ identifier ces déterminants};
+ \node[anchor=west,font=\bfseries\sz{8.3},text width=800\pixelw] at (638,697){Déterminer l'effet de l'adoption des variétés améliorées sur l'efficience technique des producteurs.};
+ \pn{5}
+\end{tikzpicture}
+\end{frame}
+
+% ---------------------------------------------------------------- 6
+\begin{frame}[plain]
+\begin{tikzpicture}[S]
+ \wave
+ \ttlc{728}{128}{\sz{22}Plan de Présentation}
+ \fill[tealA](104,357)rectangle(1352,388);
+ \foreach \x/\n in {253/01,565/02,877/03,1202/04}{\fill[greyB](\x,360)circle(92);
+   \node[font=\titlef\bfseries\sz{22},text=tealD] at (\x,360){\n};}
+ \node[align=center,font=\titlef\bfseries\sz{10}] at (212,575){Cadre Conceptuel\\[4pt]Revue de Littérature};
+ \node[align=center,font=\titlef\bfseries\sz{10}] at (585,580){Cadre\\[4pt]Méthodologique};
+ \node[align=center,font=\titlef\bfseries\sz{10}] at (898,588){Les Résultats\\[4pt]de l'étude};
+ \node[align=center,font=\titlef\bfseries\sz{10}] at (1257,588){Recommendations\\[4pt]et Limites};
+ \pn{6}
+\end{tikzpicture}
+\end{frame}
+
+% ---------------------------------------------------------------- 7
+\begin{frame}[plain]
+\begin{tikzpicture}[S]
+ \wave
+ \node[anchor=west,text=tealA,font=\titlef\bfseries\sz{22},align=left] at (66,430){Cadre Conceptuel\\[2pt]Revue de Littérature};
+ \fill[tealA,rounded corners=3pt](65,540)rectangle(915,556);
+ \node[anchor=west,font=\bfseries\sz{11}] at (72,610){1- Adoption de technologie : Variétés Améliorées};
+ \node[anchor=west,font=\bfseries\sz{11}] at (72,653){2- Efficience Technique};
+ \fill[gray!25,rounded corners=55pt](915,213)rectangle(1268,695);
+ \pn{7}
+\end{tikzpicture}
+\end{frame}
+
+% ---------------------------------------------------------------- 8
+\begin{frame}[plain]
+\begin{tikzpicture}[S]
+ \wave
+ \ttl{48}{85}{\sz{17}Cadre Conceptuel\ \,: Adoption de technologie}
+ \node[anchor=west,font=\bfseries\itshape\sz{8.7}] at (28,187){la Théorie de l'Innovation de Everett Rogers (1962)};
+ % schema (forme simplifiee du modele de Rogers)
+ \draw[dashed,line width=.4pt](178,265)--(665,265)(168,265)--(168,360)(300,265)--(300,360)(420,265)--(420,360)(541,265)--(541,360)(665,265)--(665,360);
+ \node[font=\sz{5.5}] at (417,251){COMMUNICATION CHANNELS};
+ \foreach \x/\t in {138/{I. KNOWLEDGE},262/{II. PERSUASION},376/{III. DECISION},498/{IV. IMPLEMENTATION},622/{V. CONFIRMATION}}{
+  \draw[line width=.5pt](\x,362)--(\x+85,362)--(\x+108,392)--(\x+85,422)--(\x,422)--cycle;
+  \node[font=\bfseries\sz{4}] at (\x+50,392){\t};}
+ \node[anchor=north west,font=\sz{3.8},align=left,text width=100\pixelw] at (10,330){\raggedright PRIOR\\CONDITIONS\\1. Previous practice\\2. Felt needs/problems\\3. Innovativeness\\4. Norms of the social\\\ \ \ systems};
+ \draw[line width=.4pt,-{Stealth}](412,422)--(412,452)--(443,452);\node[anchor=west,font=\sz{5}] at (445,452){1. Adoption};
+ \draw[line width=.4pt,-{Stealth}](412,452)--(412,520)--(443,520);\node[anchor=west,font=\sz{5}] at (445,520){2. Rejection};
+ \node[anchor=west,font=\sz{5}] at (628,452){Continued Adoption};
+ \node[anchor=west,font=\sz{5}] at (628,470){Later Adoption};
+ \node[anchor=west,font=\sz{5}] at (628,498){Discontinuance};
+ \node[anchor=west,font=\sz{5}] at (628,520){Continued Rejection};
+ \node[anchor=north west,font=\sz{3.8},align=left] at (90,538){Characteristics of\\the Decision-\\Making Unit\\1. Socioeconomic\\characteristics\\2. Personality\\variables\\3. Communication\\behavior};
+ \node[anchor=north west,font=\sz{3.8},align=left] at (230,538){Perceived Characteristics\\of the Innovation\\1. Relative advantage\\2. Compatibility\\3. Complexity\\4. Trialability\\5. Observability};
+ \draw[blue!70!black,line width=.4pt](737,135)--(737,680);
+ % 01 / 02
+ \fill[tealA](830,233)rectangle(1456,333);
+ \fill[greyB](793,282)circle(48);\node[font=\titlef\bfseries\sz{22},text=blue!60!black] at (793,284){01};
+ \node[anchor=west,text=white,font=\szl{8.5}{9.6},align=left,text width=520\pixelw] at (908,282){Adoption de technologie :\\[2pt]\hspace*{.4em}Utilisation d'une technologie pour améliorer la production agricole};
+ \fill[tealD](830,485)rectangle(1456,632);
+ \fill[greyB](805,540)circle(48);\node[font=\titlef\bfseries\sz{22},text=blue!60!black] at (805,542){02};
+ \node[anchor=west,text=white,font=\szl{8.5}{9.8},align=left,text width=560\pixelw] at (875,558){Variétés améliorées :\\[3pt]Variété issue de l'expérimentation, adaptée aux conditions climatiques et supérierieur aux variétées dites traidtionnelles};
+ \node[font=\sz{11}] at (740,740){{\bfseries\color{green!55!black}Mouride} en 1991, {\bfseries\color{green!55!black}Melakh} en 1995 et {\bfseries\color{green!55!black}Yacine} lancé en 2005};
+ \begin{scope}\clip(0,0)rectangle(1456,819);\fill[tealA](770,880)circle(130);\end{scope}
+ \pn{8}
+\end{tikzpicture}
+\end{frame}
+
+% ---------------------------------------------------------------- 9 (numerotee 10)
+\begin{frame}[plain]
+\begin{tikzpicture}[S]
+ \wave
+ \ttl{48}{85}{\sz{17}Cadre Conceptuel\ \,: Efficience Technique}
+ \fill[cyanL,rounded corners=5pt](40,133)rectangle(1372,215);
+ \draw[tealD,rounded corners=5pt](40,133)rectangle(1372,215);
+ \node[font=\szl{9.5}{11},text width=1330\pixelw,align=center] at (706,174){L'efficience technique fait référence à la capacité d'une entreprise à produire une quantité maximale de biens ou de services en utilisant un niveau minimal de ressources.};
+ \draw[tealD,rounded corners=5pt](40,220)rectangle(1372,275);
+ \node[font=\itshape\sz{8.5}] at (706,248){« De combien peut-on augmenter proportionnellement la quantité d'output sans modifier les quantités d'inputs ? »};
+ \draw[gray!60,line width=.3pt](737,285)--(737,760);
+ \node[font=\itshape\sz{9.5}] at (385,337){Coelli et al (2005)};
+ % graphe
+ \draw[-{Stealth},line width=.6pt](150,712)--(148,372);\draw[-{Stealth},line width=.6pt](150,712)--(645,712);
+ \node[font=\itshape\sz{8}] at (128,380){y};\node[font=\itshape\sz{8}] at (648,735){x};
+ \node[font=\itshape\sz{8}] at (143,735){o};
+ \draw[line width=.7pt] plot[smooth] coordinates{(150,712)(158,660)(200,613)(260,572)(330,538)(424,503)(500,490)(580,482)(615,479)};
+ \node[font=\itshape\sz{8}] at (585,468){f(x)};
+ \draw[dotted](200,613)--(200,712)(200,613)--(150,613)(424,503)--(424,712)(424,503)--(150,503)(200,613)--(424,613);
+ \fill(200,613)circle(3.5)(424,613)circle(3.5)(424,503)circle(3.5);
+ \node[font=\bfseries\sz{9}] at (222,619){A};\node[font=\bfseries\sz{9}] at (448,619){C};\node[font=\bfseries\sz{9}] at (415,480){B};
+ \node[font=\itshape\sz{8}] at (127,613){$y_a$};\node[font=\itshape\sz{8}] at (127,503){$y_b$};
+ \node[font=\itshape\sz{8}] at (200,737){$x_a$};\node[font=\itshape\sz{8}] at (424,737){$x_c$};
+ \node[anchor=west,font=\sz{10}] at (765,372){-\ \ f(x) : la fonction de production de la firme};
+ \node[anchor=west,font=\sz{10}] at (765,450){-\ \ A, B, C des firmes};
+ \node[anchor=west,font=\sz{10}] at (765,527){-\ \ x : inputs\ \ |\ \ y : outputs};
+ \fill[tealD,rounded corners=10pt](765,597)rectangle(1435,743);
+ \node[white,font=\bfseries\sz{10.5},align=center] at (1100,670){A et B sont techniquement efficients\\La firme C est techniquement inefficiente.};
+ \begin{scope}\clip(0,0)rectangle(1456,819);\fill[tealA](737,880)circle(105);\end{scope}
+ \pn{10}
+\end{tikzpicture}
+\end{frame}
+
+% ---------------------------------------------------------------- 10
+\begin{frame}[plain]
+\begin{tikzpicture}[S]
+ \wave
+ \fill[gray!35,rounded corners=50pt](115,87)rectangle(1340,420);
+ \ttlc{728}{538}{\sz{22}Cadre méthodologique}
+ \fill[tealA,rounded corners=3pt](225,595)rectangle(1230,615);
+ \node[font=\bfseries\sz{12}] at (733,667){1- Modélisation économétrique de l'adoption};
+ \node[font=\bfseries\sz{12}] at (657,713){2- Mesure de l'Efficience Technique};
+\end{tikzpicture}
+\end{frame}
+
+% ---------------------------------------------------------------- 11 (numerotee 12)
+\begin{frame}[plain]
+\bookman\begin{tikzpicture}[S]
+ \wave
+ \node[anchor=west,text=tealA,font=\titlef\bfseries\sz{12},align=left] at (88,100){Modélisation Econométrique de la décision et de\\[3pt]l'intensité d'adoption des variétés améliorées};
+ \fill[navy!85!black](291,208)rectangle(616,301);
+ \node[white,font=\titlef\bfseries\sz{9}] at (453,255){Variétés Améliorées};
+ \draw[navy](453,301)--(453,345)(234,345)--(687,345)(234,345)--(234,391)(687,345)--(687,400)(681,472)--(681,531);
+ \fill[cyanL](88,391)rectangle(381,463);\node[white,font=\titlef\bfseries\sz{9}] at (234,427){Non-Adoptants};
+ \fill[cyanL](559,400)rectangle(799,472);\node[white,font=\titlef\bfseries\sz{9}] at (679,436){Adoptants};
+ \fill[cyan!25!white](499,531)rectangle(868,601);\node[text=tealD,font=\titlef\sz{9}] at (683,566){INTENSITE D'ADOPTION};
+ \node[anchor=west,font=\szl{8.7}{10.3},text width=540\pixelw] at (892,408){Varaible Bnaire 1 : Oui, 0 : Non\\Quand le ménage agricole a eu à utiliser les variétés améliorées comme semences dans l'année précédente l'enquête (2021)};
+ \draw[blue!60!black,line width=.3pt](873,495)--(1456,495);
+ \node[anchor=west,font=\szl{8.7}{10.3},align=flush left,text width=540\pixelw] at (890,605){Variable quantitative continue observable que chez les adoptants illustre la valeur monétaire de la quantité totale de semences employées pour la production par hectare.};
+ \node[font=\bfseries\sz{10.5}] at (760,735){MODELE DE SELECTION DE HECKMAN A DEUX ETAPES};
+ \draw[tealD,line width=.5pt](143,764)rectangle(1397,796);
+ \node[font=\sz{7}] at (770,780){\textbf{\itshape Test de validation :} Test de significativté de Wald, Test de RV de corrélation des erreurs};
+ \fill[tealA](1312,-42)circle(92);\fill[tealA](132,880)circle(92);
+ \pn{12}
+\end{tikzpicture}
+\end{frame}
+
+% ---------------------------------------------------------------- 12 (numerotee 13)
+\begin{frame}[plain]
+\bookman\begin{tikzpicture}[S]
+ \wave
+ \fill[tealA](1372,0)rectangle(1456,819);
+ \draw[tealA,line width=.5pt](0,103)--(1372,103);
+ \fill[tealA](-40,440)circle(100);
+ \ttl{88}{68}{\sz{15}Méthode d'estimation de l'Efficience technique}
+ \node[text=tealD,font=\rmfamily\bfseries\sz{12.5}] at (700,155){Méthode paramétrique : Stochastic Frontier Analysis : SFA};
+ \node[font=\rmfamily\itshape\sz{9.5}] at (700,196){spécifiée avec la fonction \textbf{Cobb-Douglass}};
+ \node[font=\sz{13}] at (700,318){$ET_i=\dfrac{Y_i}{Y_i^{*}}=\dfrac{\exp(F(X_i;\beta_i)+v_i-u_i)}{\exp(F(X_i;\beta_i)+v_i)}=\exp(-u_i)\ \text{avec}\ 0\le ET_i\le 1$};
+ \node[font=\sz{13}] at (560,468){$u_i=\delta_0+\displaystyle\sum_{k=1}^{n}\delta_k Z_{ik}+\eta_i=\delta Z_i+\eta_i$};
+ \draw[line width=1.6pt](275,477)--(250,477)--(250,598);\fill(250,602)circle(8);
+ \node[anchor=west,font=\rmfamily\itshape\sz{9}] at (305,603){L'inefficience en fonction des caractéristiques du producteur et son ménage};
+ \node[anchor=west,font=\rmfamily\itshape\sz{9}] at (305,656){Yi* : Frontière de production maximale, Yi : Production réalisée};
+ \node[anchor=west,font=\rmfamily\itshape\sz{9}] at (305,716){F(Xi; bi) : Fonction de Cobb-Douglass};
+ \draw[tealD,line width=.5pt](103,752)rectangle(1357,819);
+ \node[font=\rmfamily\sz{7.5},text width=1230\pixelw,align=center] at (730,785){\textbf{\itshape Test de validation :} Test du choix de la fonction de production, Test d'absence d'effets sociodémographiques sur l'inefficience, Test d'absence d'inefficience};
+ \pn{13}
+\end{tikzpicture}
+\end{frame}
+
+% ---------------------------------------------------------------- 13 (numerotee 14)
+\begin{frame}[plain]
+\bookman\begin{tikzpicture}[S]
+ \wave
+ \fill[tealA](1330,-100)circle(190);\fill[tealA](160,900)circle(150);
+ \ttl{95}{108}{\sz{17}Données Utilisées}
+ \fill[navy](48,240)circle(26)(52,427)circle(26)(52,598)circle(26);
+ \node[anchor=west,font=\szl{9}{10.5},text width=640\pixelw] at (100,278){Base de l'enquête de préférences variétales des producteurs de Niébé et de Mil dans le Bassin Arachidier au Sénégal,\\BAME / CIWA 2022};
+ \node[anchor=west,font=\szl{9}{10.5},text width=640\pixelw] at (100,455){La sélection des individus à enquêter repose sur une méthode de tirage à plusieurs degrés};
+ \node[anchor=west,font=\bfseries\sz{10.5}] at (112,603){303 Producteurs de Niébé};
+ % carte simplifiee (formes)
+ \fill[white](760,125)rectangle(1456,718);
+ \fill[gray!25](880,215)--(1020,205)--(1210,260)--(1330,380)--(1345,520)--(1456,560)--(1456,690)--(900,690)--(850,650)--(850,560)--(905,545)--(850,495)--(870,440)--(870,360)--cycle;
+ \fill[blue!60!cyan!85!black](862,330)--(915,300)--(965,295)--(990,262)--(1035,270)--(1100,290)--(1090,320)--(1100,350)--(1080,395)--(1050,430)--(1015,420)--(990,395)--(950,380)--(910,390)--(870,360)--cycle;
+ \fill[green!8!white](872,405)--(910,390)--(955,400)--(1005,410)--(1008,430)--(960,440)--(940,455)--(900,440)--cycle;
+ \fill[navy!85!black](850,495)--(880,445)--(960,440)--(1005,430)--(962,462)--(930,492)--(905,545)--(870,548)--(855,515)--cycle;
+ \fill[teal!35!white](905,545)--(930,492)--(960,462)--(990,475)--(1005,520)--(995,548)--cycle;
+ \fill[cyan!45!blue!60](960,462)--(1005,430)--(1062,430)--(1090,470)--(1090,510)--(1062,530)--(1005,530)--(990,475)--cycle;
+ \foreach \x/\y/\t in {915/305/Louga,1018/395/Gassane,955/430/Diourbel,893/478/Fatick,930/503/Kaolack,1070/492/Koungheul,839/397/Thiès,797/437/Dakar,1043/655/Kolda,908/665/Ziguinchor,1197/513/Tambacounda}{\fill[white,draw=gray](\x,\y)circle(3.5);\node[font=\sz{5.5},text=gray] at (\x+22,\y-14){\t};}
+ % legende
+ \node[anchor=west,font=\bfseries\sz{6}] at (772,145){Pourcentage};
+ \foreach \i/\c in {0/green!8!white,1/teal!35!white,2/cyan!45!blue!60,3/blue!60!cyan!85!black,4/navy!85!black}{\fill[\c](772+\i*38,158)rectangle(810+\i*38,172);}
+ \foreach \i/\t in {0/15\%,1/18\%,2/22\%,3/26\%}{\node[font=\sz{5.5}] at (810+\i*38,184){\t};}
+ \pn{14}
+\end{tikzpicture}
+\end{frame}
+
+% ---------------------------------------------------------------- 14 (numerotee 15)
+\begin{frame}[plain]
+\calibri\begin{tikzpicture}[S]
+ \fill[tealA](0,0)rectangle(1028,819);
+ \fill[gray!8](1028,0)rectangle(1456,819);
+ \node[anchor=west,white,font=\titlef\bfseries\sz{21}] at (20,398){Résultats Obtenus};
+ \fill[white,rounded corners=2pt](0,460)rectangle(667,480);
+ \fill[yel](1027,420)ellipse(355 and 305);
+ \fill[gray!30](1027,420)ellipse(338 and 288);
+ \node[font=\sz{8},text=tealD!70] at (357,793){15};\node[font=\sz{8},text=gray] at (1410,781){15};
+\end{tikzpicture}
+\end{frame}
+
+% ---------------------------------------------------------------- 15 (numerotee 16)
+\begin{frame}[plain]
+\bookman\begin{tikzpicture}[S]
+ \wave
+ \fill[cyan!15!white](1275,780)circle(300);
+ \fill[blue!50!cyan!85](1228,440)--(1330,200)--(1380,150)--(1456,140)--(1456,819)--(1370,819)--(1240,560)--cycle;
+ \fill[cyan!45!blue!60!white,opacity=.7](1275,340)circle(132);
+ \ttl{92}{58}{\sz{17}Taux d'adoption des variétés améliorées}
+ \fill[cyan!50!white](698,118)circle(6);\fill[blue!60!cyan](718,118)circle(6);\fill[orange](738,118)circle(6);\fill[blue!60!cyan](758,118)circle(6);
+ \pie{463}{395}{180}{80}{blueN}{greenA}
+ \draw[white,line width=.5pt](463,395)--(463,215);
+ \draw[black!60,line width=.3pt](345,237)--(260,237);\node[anchor=east,font=\sz{6}] at (255,237){\textbf{Adoptant} (20\%)};
+ \draw[black!60,line width=.3pt](545,505)--(575,555)--(670,555);\node[anchor=west,font=\sz{6}] at (675,555){\textbf{Non-Adoptant} (80\%)};
+ \node[anchor=west,font=\szl{9.5}{11.5},text width=980\pixelw] at (45,676){Dans notre population\ \ : 20.46\% des producteurs ont eu à utiliser la variété améliorée de Niébé contre à peu près 80\% de producteurs ayant utilisé les variétés traditionnelles.};
+ \draw[blue!60!cyan,line width=1.5pt](30,753)--(1330,753);
+ \pn{16}
+\end{tikzpicture}
+\end{frame}
+
+% ---------------------------------------------------------------- 16 (numerotee 17)
+\begin{frame}[plain]
+\bookman\begin{tikzpicture}[S]
+ \wave
+ \ttl{55}{88}{\sz{15.5}Sexe des responsables du ménage et de la production}
+ \fill[blueP](15,175)rectangle(35,195);\node[anchor=west,font=\sz{8}] at (45,185){Masculin};
+ \fill[greenP](15,200)rectangle(35,220);\node[anchor=west,font=\sz{8}] at (45,210){Féminin};
+ \pie{282}{282}{115}{93}{blueP}{greenP}
+ \pie{598}{282}{115}{48}{blueP}{greenP}
+ \pie{914}{282}{115}{52}{blueP}{greenP}
+ \foreach \x/\y/\t in {298/352/93\%,258/213/7\%,668/243/48\%,537/288/53\%,985/285/52\%,843/278/48\%}{\node[white,font=\sz{7}] at (\x,\y){\t};}
+ \node[text=tealA,font=\latof\sz{13}] at (285,480){Chef de ménage};
+ \node[text=tealA,font=\latof\sz{13},align=center] at (607,490){Décideur de type\\de variété};
+ \node[text=tealA,font=\latof\sz{13},align=center] at (914,490){Travailleur\\Principal};
+ \node[font=\szl{9.5}{11.5},align=center,text width=980\pixelw] at (580,665){Cette analyse différenciée des responsables dans le ménage fait ressortir le rôle capital qu'occupe la femme dans le processus de production du Niébé au Sénégal};
+ \fill[gray!30,rounded corners=55pt](1073,180)rectangle(1456,770);
+ \pn{17}
+\end{tikzpicture}
+\end{frame}
+
+% ---------------------------------------------------------------- 17 (numerotee 18)
+\begin{frame}[plain]
+\calibri\begin{tikzpicture}[S]
+ \wave
+ \ttlc{728}{40}{\sz{12}Les outputs en fonction du statut d'adoption \& Sexe du décideur}
+ \fill[white](90,105)rectangle(725,570);\fill[white](728,105)rectangle(1365,570);
+ \draw[gray!50](90,105)rectangle(725,570)(728,105)rectangle(1365,570);
+ % -- graphe gauche (0 -> y=463 ; 0.01573 cm/u => 1.43 px/u)
+ \begin{scope}[shift={(0,463)},yscale=-1.43]
+  \draw(150,0)--(150,240)(150,0)--(715,0);
+  \foreach \v in {0,20,...,220}{\node[anchor=east,font=\sz{5.5}] at (143,\v){\v};}
+  \foreach \x/\v/\lo/\hi/\c in {
+   168/8.6/5/12/gray!35, 252/153/75/230/green!35!gray!60,336/103/62/144/blue!30!gray!55,
+   472/8.8/7/10/gray!35, 556/121.7/90/153/green!35!gray!60,640/92.2/76/108/blue!30!gray!55}{
+   \fill[\c,draw=black!40,line width=.3pt](\x,0)rectangle(\x+63,\v);
+   \draw[blue!40!black,line width=.5pt](\x+31,\lo)--(\x+31,\hi)(\x+25,\lo)--(\x+37,\lo)(\x+25,\hi)--(\x+37,\hi);}
+ \end{scope}
+ \node[font=\sz{6}] at (200,483){Adoptant};\node[font=\sz{6}] at (590,483){Non-Adoptant};
+ \node[font=\sz{5.5}] at (400,495){Statut d'adoption};
+ \node[rotate=90,font=\sz{5.5}] at (118,300){Moyenne};
+ % -- graphe droit
+ \begin{scope}[shift={(0,463)},yscale=-1.42]
+  \draw(790,0)--(790,230)(790,0)--(1355,0);
+  \foreach \v in {0,25,...,225}{\node[anchor=east,font=\sz{5.5}] at (783,\v){\v};}
+  \foreach \x/\v/\lo/\hi/\c in {
+   805/12.2/9/15.5/gray!35, 888/176/119/233/green!35!gray!60,970/97/75/118/blue!30!gray!55,
+   1145/5.6/4/7/gray!35,1228/84/63/105/green!35!gray!60,1310/92/71/112/blue!30!gray!55}{
+   \fill[\c,draw=black!40,line width=.3pt](\x,0)rectangle(\x+63,\v);
+   \draw[blue!40!black,line width=.5pt](\x+31,\lo)--(\x+31,\hi)(\x+25,\lo)--(\x+37,\lo)(\x+25,\hi)--(\x+37,\hi);}
+ \end{scope}
+ \node[font=\sz{6}] at (890,483){Masculin};\node[font=\sz{6}] at (1230,483){Féminin};
+ \node[font=\sz{5.5}] at (1060,495){Sexe décideur Niébé};
+ % legendes
+ \foreach \x/\c/\t in {160/gray!35/{Semence Kg},335/green!35!gray!60/{Production Kg},515/blue!30!gray!55/{Rendement Kg/Ha}}{
+   \fill[\c](\x,520)rectangle(\x+22,532);\node[anchor=west,font=\sz{6}] at (\x+28,526){\t};}
+ \foreach \x/\c/\t in {800/gray!35/{Semence Kg},975/green!35!gray!60/{Production Kg},1155/blue!30!gray!55/{Rendement Kg/Ha}}{
+   \fill[\c](\x,520)rectangle(\x+22,532);\node[anchor=west,font=\sz{6}] at (\x+28,526){\t};}
+ % tableaux
+ \node[anchor=north west,font=\sz{6.5},text width=640\pixelw] at (90,590){\MakeUppercase{Tableau} \textbf{3.5} -- Test de Comparaison de Moyenne des outputs en fonction du statut d'adoption};
+ \node[anchor=north west,font=\sz{6.3}] at (90,655){\setlength\tabcolsep{3pt}\renewcommand{\arraystretch}{1.25}\begin{tabular}{l|ccc}\hline\hline
+  & \multicolumn{3}{c}{Moyenne (Ecart-type)}\\\hline
+  Groupe & Semence (Kg) & Récolte (Kg) & Rendement (Kg/Ha)\\\hline
+  Adoptant & 8,58 (11,53) & 153,13 (305,57) & 103,01 (160,36)\\
+  Non-adoptant & 8,81 (13,54) & 121,66 (247,36) & 92,20 (125,71)\\\hline
+  Différence & -0,24 & 31,46 & 10,80\\\hline\hline\end{tabular}};
+ \node[anchor=north west,font=\sz{6.5},text width=600\pixelw] at (775,590){\MakeUppercase{Tableau} \textbf{3.6} -- Test de Comparaison de Moyenne des outputs en fonction du sexe du décideur};
+ \node[anchor=north west,font=\sz{6.3}] at (775,655){\setlength\tabcolsep{3pt}\renewcommand{\arraystretch}{1.25}\begin{tabular}{l|ccc}\hline\hline
+  & \multicolumn{3}{c}{Moyenne}\\\hline
+  Groupe & Semence (Kg) & Récolte (Kg) & Rendement (Kg/Ha)\\\hline
+  Masculin & 12,24 (16,30) & 176,36 (343,50) & 96,92 (133,78)\\
+  Féminin & 5,62 (8,27) & 84,40 (135,92) & 92,15 (133,31)\\\hline
+  Différence & 6,62*** & 91,96*** & 4,78\\\hline\hline\end{tabular}};
+ \pn{18}
+\end{tikzpicture}
+\end{frame}
+
+% ---------------------------------------------------------------- 18 (numerotee 19)
+\begin{frame}[plain]
+\calibri\begin{tikzpicture}[S]
+ \wave
+ \fill[tealD](0,743)rectangle(1456,819);
+ \ttlc{710}{38}{\sz{11}Les déterminants de l'adoption et de l'intensité des variétés améliorées}
+ \foreach \a/\b/\c/\d in {283/85/678/373, 280/392/682/706, 742/88/1133/377, 740/397/1131/710}{\fill[greyB,rounded corners=16pt](\a,\b)rectangle(\c,\d);}
+ \node[align=center,font=\calibri\szl{7}{13},text width=390\pixelw] at (480,225){la région de Kaolack (1,019 ***),\\l'appartenance à une (0,90***),\\l'héritage : source des parcelles (0,97***),\\l'achat : source des semences (0,610***)};
+ \node[align=center,font=\calibri\szl{7}{13},text width=390\pixelw] at (480,570){la région de Kaffrine (-1,688***),\\l'âge du décideur (-0,02 ***),\\le nombre de parcelles (-0,45**)};
+ \node[align=center,font=\calibri\szl{7}{13},text width=390\pixelw] at (937,235){Revenu non-Agricole\\(6219,56 ***)};
+ \node[align=center,font=\calibri\szl{7}{13},text width=390\pixelw] at (935,580){Sexe décideur : Féminin (-3600,07***)\\Héritage : source parcelles (-5169,60***)\\Achat : Source semences (-6615,02***)};
+ \fill[cyanL](485,385)circle(79);\node[font=\latof\bfseries\sz{12}] at (485,385){Selection};
+ \fill[tealD](944,390)circle(79);\node[white,font=\latof\bfseries\sz{12}] at (944,390){Outcome};
+ \foreach \x/\y in {485/330,944/348}{\draw[navy!70!blue,line width=2.2pt](\x-12,\y)--(\x+12,\y)(\x,\y-12)--(\x,\y+12);}
+ \foreach \x/\y in {485/440,944/428}{\draw[navy!70!blue,line width=2.2pt](\x-12,\y)--(\x+12,\y);}
+ \node[font=\sz{8},text=white!70!tealD] at (45,787){19};
+\end{tikzpicture}
+\end{frame}
+
+% ---------------------------------------------------------------- 19 (numerotee 20)
+\begin{frame}[plain]
+\begin{tikzpicture}[S]
+ \wave
+ \fill[tealD](0,665)rectangle(1456,780);
+ \ttl{145}{75}{\sz{14.5}Analyse des élasticités de la fonction de production}
+ \fill[tealA](164,167)rectangle(1210,230);
+ \fill[white](164,230)rectangle(1210,327);
+ \fill[cyanL](164,327)rectangle(1210,390);
+ \fill[white](164,390)rectangle(1210,579);
+ \draw[navy,line width=.8pt](164,167)rectangle(1210,579)(394,167)--(394,327)(649,167)--(649,327)(940,167)--(940,327)(164,230)--(1210,230)(164,327)--(1210,327)(164,390)--(1210,390);
+ \foreach \x/\h/\v in {279/Semence/{0,885 ***},521/Superficie/{-0,039},794/Engrais/{0,119***},1075/Travailleurs/{0,720***}}{
+   \node[font=\bfseries\sz{12}] at (\x,198){\h};\node[font=\sz{12}] at (\x,278){\v};}
+ \node[font=\itshape\sz{10.5}] at (687,358){Une augmentation de 1\% des inputs fera augmenter de $\beta$ \% la production.};
+ \node[font=\latof\bfseries\sz{9.5}] at (687,445){Rendement d'échelle Croissant : Somme des élasticités = 1,685};
+ \node[font=\bfseries\itshape\sz{7},text width=1030\pixelw,align=center] at (687,512){Une augmentation des facteurs de productions d'une unité, augmente la production totale de façon plus que proportionnelle (1,685)};
+ \pn{20}
+\end{tikzpicture}
+\end{frame}
+
+% ---------------------------------------------------------------- 20 (numerotee 21)
+\begin{frame}[plain]
+\calibri\begin{tikzpicture}[S]
+ \wave
+ \fill[tealD](0,703)rectangle(1456,819);
+ \node[anchor=west,text=tealA,font=\titlef\bfseries\sz{11}] at (60,48){Fonction de production et Efficience technique};
+ \fill[white](10,98)rectangle(935,670);
+ \foreach \v in {0,500,...,4000}{\draw[gray!35,line width=.3pt](90,{612-\v*0.1175})--(820,{612-\v*0.1175});
+   \node[anchor=east,font=\sz{6.5},text=gray] at (80,{612-\v*0.1175}){\v};}
+ \foreach \x in {0,50,...,300}{\node[font=\sz{6.5},text=gray] at ({90+\x*2.37},632){\x};}
+ \begin{scope}[shift={(90,612)},xscale=2.37,yscale=-0.1175]
+  \fill[teal!30,opacity=.55] plot[smooth] coordinates{(0,0)(40,20)(60,45)(100,100)(150,150)(200,220)(230,300)(250,360)(262,560)(272,800)(282,1250)(288,1800)(293,2600)(296,3200)(298,3300)(300,4200)}
+    -- plot[smooth] coordinates{(300,2100)(299,2000)(298,1200)(296,1050)(292,780)(286,620)(278,500)(268,400)(255,260)(240,160)(220,100)(180,60)(120,40)(60,10)(0,0)} -- cycle;
+  \draw[teal!70!green,line width=1.2pt] plot[smooth] coordinates{(0,0)(40,20)(60,45)(100,100)(150,150)(200,220)(230,300)(250,360)(262,560)(272,800)(282,1250)(288,1800)(293,2600)(296,3200)(298,3300)(300,4200)};
+  \draw[blue!40!black!85,line width=1.2pt] plot[smooth] coordinates{(0,0)(60,10)(120,40)(180,60)(220,100)(240,160)(255,260)(268,400)(278,500)(286,620)(292,780)(296,1050)(298,1200)(299,2000)(300,2100)};
+ \end{scope}
+ \node[anchor=west,font=\sz{7}] at (820,125){Frontière};\node[anchor=west,font=\sz{7}] at (820,145){de};
+ \node[anchor=west,font=\sz{7}] at (820,165){production};\node[anchor=west,font=\sz{7}] at (820,185){maximale};
+ \node[anchor=west,font=\sz{7}] at (820,382){Production};\node[anchor=west,font=\sz{7}] at (820,402){réalisée};
+ % encadres droits
+ \fill[greyB,rounded corners=22pt](978,38)rectangle(1285,360);
+ \fill[greyB,rounded corners=22pt](978,372)rectangle(1285,694);
+ \node[font=\latof\bfseries\sz{11}] at (1131,75){Récolte};
+ \node[text=blue!60!black,font=\latof\bfseries\sz{19}] at (1131,152){128 Kg};
+ \draw[blue!60!black,line width=.3pt](982,203)--(1278,203)(1131,208)--(1131,303);
+ \node[font=\latof\bfseries\sz{8}] at (1075,229){Min};\node[font=\latof\bfseries\sz{8}] at (1190,229){Max};
+ \node[text=blue!60!black,font=\latof\bfseries\sz{9}] at (1068,290){0kg};\node[text=blue!60!black,font=\latof\bfseries\sz{9}] at (1215,290){2100 Kg};
+ \node[font=\latof\bfseries\sz{11}] at (1131,408){Frontière};
+ \node[text=blue!60!black,font=\latof\bfseries\sz{19}] at (1131,487){335 Kg};
+ \draw[blue!60!black,line width=.3pt](988,538)--(1285,538)(1131,542)--(1131,635);
+ \node[font=\latof\bfseries\sz{8}] at (1080,562){Min};\node[font=\latof\bfseries\sz{8}] at (1195,562){Max};
+ \node[text=blue!60!black,font=\latof\bfseries\sz{9}] at (1068,622){0kg};\node[text=blue!60!black,font=\latof\bfseries\sz{9}] at (1215,622){4205 Kg};
+ \node[white,font=\titlef\bfseries\sz{13.5}] at (728,760){Efficience Technique : 32,92\% \ | Min : 0,16\% | Max : 57,52\%};
+ \pn{21}
+\end{tikzpicture}
+\end{frame}
+
+% ---------------------------------------------------------------- 21 (numerotee 22)
+\begin{frame}[plain]
+\begin{tikzpicture}[S]
+ \wave
+ \fill[tealA](0,493)rectangle(1456,819);
+ \ttlc{728}{40}{\sz{15}Effet de l'adoption sur l'Efficience Technique}
+ \draw[redA,rounded corners=4pt](55,165)rectangle(333,315);
+ \fill[redA,rounded corners=4pt](83,149)rectangle(333,201);\node[white,font=\calibri\bfseries\sz{9}] at (208,175){Adoptants};
+ \node[text=redA,font=\titlef\bfseries\sz{20}] at (194,262){35\%};
+ \draw[tealD,rounded corners=4pt](353,165)rectangle(631,315);
+ \fill[tealA,rounded corners=4pt](353,149)rectangle(631,201);\node[white,font=\calibri\bfseries\sz{9}] at (492,175){Non-Adoptants};
+ \node[text=tealA,font=\titlef\bfseries\sz{20}] at (492,262){32\%};
+ \draw[tealD,fill=tealA,line width=1pt](693,205)--(790,205)--(790,180)--(822,232)--(790,285)--(790,258)--(693,258)--cycle;
+ \draw[purA,rounded corners=4pt](852,183)rectangle(1113,299);
+ \fill[purA,rounded corners=4pt](860,148)rectangle(1105,208);
+ \node[white,font=\calibri\bfseries\sz{6.5},align=center] at (982,178){Différence\\significative à 5\%};
+ \node[text=purA,font=\titlef\bfseries\sz{20}] at (982,262){3\%};
+ \fill[white](1000,527)circle(222);\fill[greyB](1000,527)circle(210);
+ \fill(965,435)rectangle(978,450)(982,420)rectangle(995,450)(999,405)rectangle(1012,450)(1016,392)rectangle(1029,450);
+ \node[font=\titlef\sz{10},align=center] at (1000,565){L'effet Correlatif\\entre l'adoption et\\l'Efficience technique};
+ \node[anchor=west,white,font=\sz{9.5}] at (38,590){L'adoption des variétés améliorées et l'efficience};
+ \node[anchor=west,white,font=\sz{9.5}] at (38,627){technique sont influencées dans le même sens par\ \ :};
+ \node[anchor=west,white,font=\bfseries\sz{9}] at (38,667){$\bullet$ Le Nombre de Parcelles détenues par l'Agriculteur};
+ \node[anchor=west,white,font=\bfseries\sz{9}] at (38,705){$\bullet$ L'Age du producteur};
+ \node[anchor=west,white,font=\bfseries\sz{9}] at (38,735){$\bullet$ Prêt comme source d'acquisition de la parcelle};
+ \node[font=\sz{7},text=white] at (46,788){22};
+\end{tikzpicture}
+\end{frame}
+
+% ---------------------------------------------------------------- 22 (numerotee 23)
+\begin{frame}[plain]
+\calibri\begin{tikzpicture}[S]
+ \wave
+ \ttlc{715}{210}{\sz{17}CONCLUSION}
+ \fill[gray!35,rounded corners=50pt](120,330)rectangle(1340,650);
+ \pn{23}
+\end{tikzpicture}
+\end{frame}
+
+% ---------------------------------------------------------------- 23 (numerotee 24)
+\begin{frame}[plain]
+\begin{tikzpicture}[S]
+ \wave
+ \fill[tealA](0,657)rectangle(1456,819);
+ \ttlc{728}{58}{\sz{22}LIMITES ET RECOMMENDATIONS}
+ \node[anchor=west,font=\sz{10.5},text width=1280\pixelw] at (85,133){--- Des actions urgentes doivent être prises quant à la bonne utilisation des ressources pour améliorer les récoltes et ne plus produire à perte ;};
+ \node[anchor=west,font=\sz{10}] at (85,225){--- Adhérer à une coopérative des producteurs ;};
+ \node[anchor=west,font=\sz{10.5},text width=1280\pixelw] at (85,316){--- l'augmentation mécanique de la superficie de terres emblavées n'impactent pas pour autant le rendement ni l'efficience.};
+ \node[anchor=west,font=\sz{10.5},text width=1280\pixelw] at (85,426){--- Encourager les femmes dans la production et dans les processus de valorisation du Niébé car elles sont autant efficientes et productives que les hommes.};
+ \foreach \a/\b/\c/\d/\t in {165/492/520/686/{Faible taille de\\l'échantillon}, 580/483/933/695/{Plus de precision\\dans la collecte\\des variables}, 993/492/1347/686/{Limites\\méthodologiques}}{
+   \fill[greyB,rounded corners=18pt](\a,\b)rectangle(\c,\d);
+   \node[font=\bfseries\sz{13},align=center] at ({(\a+\c)/2},{(\b+\d)/2}){\t};}
+ \node[white,font=\titlef\sz{9.5},align=center,text width=1400\pixelw] at (728,755){Perspective : L'étude sur l'effet causal ou\\l'impact quantifiable de l'adoption sur l'efficience à travers des modèles économétriques d'évaluation d'impact.};
+ \node[font=\sz{7}] at (36,806){24};
+\end{tikzpicture}
+\end{frame}
+
+% ---------------------------------------------------------------- 24 (numerotee 25)
+\begin{frame}[plain]
+\begin{tikzpicture}[S]
+ \decorTitle
+ \fill[tealA](1133,548)--(862,819)--(1405,819)--cycle;\fill[white](1133,596)--(908,819)--(1359,819)--cycle;
+ \node[anchor=west,text=tealA,font=\titlef\bfseries\sz{21}] at (130,356){\titletracking Merci pour votre};
+ \node[anchor=west,text=tealA,font=\titlef\bfseries\sz{21}] at (130,464){\titletracking aimable attention};
+ \node[font=\sz{7},text=white] at (28,788){25};
+\end{tikzpicture}
+\end{frame}
+
+\end{document}
