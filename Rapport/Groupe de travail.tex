@@ -465,17 +465,25 @@ true, breaklinks, colorlinks, linkcolor = red, urlcolor=black, citecolor = cyan!
 	\chapter*{Tables des sigles et abréviations}
 		\addcontentsline{toc}{chapter}{Sigles et Acronymes} % ajouter à la table des matières 
 			\vspace{1cm}
-\begin{tabular}{l|l}
+\renewcommand{\arraystretch}{1.45}
+\begin{tabular}{p{2.5cm}|p{12.3cm}}
     \toprule
     \toprule
-ANSD & Agence nationale de la Statistique et de la Démographie \\
-
-&  \\
-ENSAE &Ecole nationale de la Statistique et de l'Analyse économique Pierre NDIAYE \\
-&  \\
-ISE & Ingénieur Statisticien Economiste\\
-&	\\
-
+ANSD & \textit{Agence nationale de la Statistique et de la Démographie} \\[3pt]
+ENSAE & \textit{Ecole nationale de la Statistique et de l'Analyse économique Pierre Ndiaye} \\[3pt]
+ISE & \textit{Ingénieur Statisticien Economiste} \\[3pt]
+BIT & \textit{Bureau international du Travail} \\[3pt]
+CIST & \textit{Conférence internationale des statisticiens du travail} \\[3pt]
+CISP-93 & \textit{Classification internationale des situations dans la profession de 1993} \\[3pt]
+CPS & \textit{Current Population Survey} \\[3pt]
+EHCVM & \textit{Enquête harmonisée sur les conditions de vie des ménages} \\[3pt]
+ENES & \textit{Enquête nationale sur l'emploi au Sénégal} \\[3pt]
+EU-SILC & \textit{European Union Statistics on Income and Living Conditions} \\[3pt]
+FMI & \textit{Fonds monétaire international} \\[3pt]
+NEET & \textit{Neither in Employment, Education or Training (ni en emploi, ni en études, ni en formation)} \\[3pt]
+NIDS & \textit{National Income Dynamics Study} \\[3pt]
+OIT & \textit{Organisation internationale du Travail} \\[3pt]
+PSID & \textit{Panel Study of Income Dynamics} \\[3pt]
     \bottomrule 
     \bottomrule
     \end{tabular}
@@ -544,21 +552,152 @@ Pour mener à bien cette étude, le document est organisé en deux parties. La p
 \vspace{0.5cm}
 \myLine[monbleu]{\textwidth}{0.09cm}
 
-\section{Définitions des statuts d’activité selon le BIT}
-\textit{À compléter ultérieurement.}
+\section{Définition des concepts}
 
-\section{Fondements théoriques}
-\subsection{Théorie de la recherche d’emploi}
-\textit{À compléter ultérieurement.}
+\subsection{La population en âge de travailler}
 
-\subsection{Théorie du dualisme du marché du travail}
-\textit{À compléter ultérieurement.}
+La population en âge de travailler regroupe toutes les personnes de 15 ans et plus, âge retenu par l'ANSD pour calculer ses indicateurs. Pendant la semaine de référence, chacune de ces personnes se trouve dans un seul des trois statuts que nous étudions : l'emploi, le chômage ou l'inactivité. C'est cette répartition qui sert de point de départ à toutes les probabilités de transition de l'étude.
 
-\subsection{Théorie du capital humain}
-\textit{À compléter ultérieurement.}
+\subsection{L'emploi}
+
+Une personne est en emploi lorsqu'elle a travaillé au moins une heure pendant la semaine de référence, contre rémunération ou en vue d'un profit, ou lorsqu'elle a un emploi dont elle est temporairement absente (OIT, 19e CIST, 2013). Cette norme laisse de côté la production destinée à la consommation du ménage, que la définition plus large de la 13e CIST incluait.
+
+\subsection{Les formes d'emploi et l'informalité}
+
+La classification internationale de l'OIT (CISP-93) distingue les salariés, les employeurs, les travailleurs pour compte propre et les aides familiaux, qui travaillent sans rémunération fixe dans l'entreprise d'un parent. À cela s'ajoute la distinction entre secteur informel et emploi informel. Le secteur informel regroupe les petites unités de production non constituées en société et détenues par des ménages (OIT, 15e CIST, 1993), tandis que l'emploi informel désigne un emploi sans protection légale ni sociale, quelle que soit l'unité où il est exercé (OIT, 17e CIST, 2003). La première définition porte sur l'unité de production et la seconde sur le poste de travail, ce qui explique que les taux publiés varient d'une source à l'autre.
+
+L'informalité n'est pas un bloc homogène. Le marché du travail peut être segmenté en compartiments, par exemple formel et informel, entre lesquels les passages sont limités (Harris et Todaro, 1970). Danquah, Schotte et Sen (2021) montrent que de tels compartiments existent même à l'intérieur de l'informalité, et Flabbi et Tejada (2023) que l'auto-emploi informel et le salariat informel ne se comportent pas comme un même état.
+\subsection{Le chômage au sens du BIT et le chômage élargi}
+
+Au sens du BIT, une personne est au chômage lorsqu'elle est sans emploi, qu'elle a cherché activement un emploi au cours des quatre dernières semaines et qu'elle peut travailler dans les deux semaines suivantes. Ces trois conditions doivent être réunies, ce qui donne des taux très bas au Sénégal. L'ANSD publie donc aussi une mesure élargie, qui ajoute aux chômeurs précédents les personnes sans emploi et disponibles qui ne cherchent pas d'emploi pour des raisons jugées indépendantes de leur volonté.
+
+L'écart entre les deux mesures est important : au deuxième trimestre 2025, le taux de chômage est de 3,2~\% au sens strict et de 19,0~\% au sens élargi. Le choix de la définition déplace donc la frontière entre chômage et inactivité.
+
+\subsection{L'inactivité, la main-d'œuvre potentielle et le travailleur découragé}
+
+L'inactivité est la situation d'une personne qui n'est ni en emploi ni au chômage, par exemple parce qu'elle étudie, s'occupe du ménage, est retraitée ou malade.
+
+La 19e CIST appelle main-d'œuvre potentielle les personnes sans emploi proches du marché du travail, soit parce qu'elles cherchent un emploi sans être disponibles, soit parce qu'elles sont disponibles sans chercher. L'OIT les place hors de la main-d'œuvre, alors que le chômage élargi de l'ANSD en inclut une partie, sans lui être identique. Le travailleur découragé, qui souhaiterait travailler mais a cessé de chercher parce qu'il pense ne pas pouvoir trouver, se situe à cette frontière.
+
+\subsection{Les taux et indicateurs usuels}
+
+Le taux d'activité rapporte la main-d'œuvre, c'est-à-dire les personnes en emploi ou au chômage, à la population en âge de travailler. Le taux d'emploi rapporte à cette même population les personnes en emploi, et le taux de chômage rapporte les chômeurs à la seule main-d'œuvre. Au deuxième trimestre 2025, l'ANSD publie 56,5~\% pour le taux d'activité et 41,7~\% pour le taux d'emploi. Les NEET sont les jeunes qui ne sont ni en emploi, ni en études, ni en formation. L'ANSD les mesure chez les 15-24 ans (32,8~\% au deuxième trimestre 2025).
+
+\subsection{Les stocks et les flux}
+
+Un stock est l'effectif des personnes qui se trouvent dans un statut à une date donnée, comme le nombre de chômeurs. Un flux est le nombre de personnes qui changent de statut entre deux dates. Des stocks stables peuvent cacher des flux importants qui se compensent (Blanchard et Diamond, 1990), si bien que les taux publiés ne suffisent pas à décrire la dynamique du marché du travail.
+
+\subsection{La transition, la probabilité de transition et la matrice de transition}
+
+Une transition est le passage d'une personne d'un statut à un autre entre deux observations. La probabilité de transition est la proportion des personnes d'un statut de départ qui se retrouvent dans un statut d'arrivée, par exemple la part des chômeurs qui occupent un emploi un an plus tard. La matrice de transition rassemble ces probabilités dans un tableau où chaque ligne décrit le devenir des personnes d'un même statut de départ (Bosch et Maloney, 2010). Avec trois statuts, elle contient neuf probabilités.
+
+\subsection{La persistance et la mobilité}
+
+La persistance est la probabilité de rester dans le même statut d'une observation à l'autre, ce que mesure la diagonale de la matrice. La mobilité en est le complément, c'est-à-dire la probabilité de changer de statut. Une forte persistance peut refléter une situation favorable, comme le maintien en emploi, ou défavorable, comme le maintien au chômage.
+
+\subsection{L'intervalle d'observation, l'agrégation temporelle et la saisonnalité}
+
+L'intervalle d'observation est la durée qui sépare deux observations d'une même personne. Dans l'ENES, un ménage est interrogé au même trimestre d'une année à l'autre, si bien que les transitions que nous pouvons observer sont annuelles. Lorsque le statut n'est connu qu'à des dates espacées, les changements survenus entre deux passages restent invisibles : une personne qui perd puis retrouve un emploi apparaît comme restée en emploi (Samaniego de la Parra et Viegelahn, 2021). Plus l'intervalle est long, plus la mobilité réelle est sous-estimée.
+
+La saisonnalité désigne les variations régulières de l'activité selon l'époque de l'année, notamment avec le calendrier agricole. Elle provoque des entrées et des sorties de l'emploi qui ne traduisent pas une évolution durable du marché. Comparer le même trimestre d'une année à l'autre en limite l'effet.
+
+\subsection{L'hypothèse markovienne, la dépendance d'état et l'hétérogénéité inobservée}
+
+L'hypothèse markovienne suppose que le statut futur d'une personne ne dépend que de son statut présent, et non de son histoire passée. Elle simplifie l'estimation des matrices de transition, mais elle est discutable : Shibata (2019) montre qu'un modèle à état caché reproduit mieux les probabilités observées.
+
+La dépendance d'état est l'influence réelle du statut passé sur les chances futures, par exemple lorsqu'une longue période de chômage réduit les chances de retrouver un emploi. L'hétérogénéité inobservée désigne des différences entre personnes, comme les aptitudes ou le réseau de relations, qui ne figurent pas dans les données et peuvent faire apparaître une dépendance d'état qui n'existe pas (Heckman, 1981). Les deux sont difficiles à distinguer lorsque l'on observe peu de passages par personne.
+
+\subsection{Le dispositif d'enquête et la qualité des données}
+
+L'ENES est un panel rotatif : une partie de l'échantillon est renouvelée à intervalles réguliers, de sorte que chaque personne n'est suivie que pendant une durée limitée. Selon l'ANSD, un tiers des ménages les plus anciens est remplacé chaque année. Pour suivre une personne d'un passage à l'autre, il faut l'apparier, c'est-à-dire relier ses réponses en vérifiant que l'identifiant et les caractéristiques fixes, comme le sexe et l'âge, concordent. Cette opération comporte deux risques, retenir de faux appariements ou écarter de vrais (Madrian et Lefgren, 2000).
+
+Les personnes qui disparaissent entre deux passages ne relèvent pas toutes du même cas. La sortie prévue est le départ d'un ménage décidé par la rotation de l'échantillon, alors que l'attrition est la perte d'individus pour cause de déménagement, de refus ou d'absence. Seule la seconde peut biaiser les résultats, si elle est liée aux trajectoires étudiées (Fitzgerald, Gottschalk et Moffitt, 1998). La pondération donne à chaque personne un coefficient pour que l'échantillon représente la population et corrige la non-réponse, et il faut choisir la date à laquelle ce coefficient se rapporte. Enfin, l'erreur de classification est une erreur sur le statut enregistré, due à un malentendu, à une réponse donnée par un autre membre du ménage ou à la frontière floue entre chômage et inactivité. Elle crée de faux changements de statut et tend à surestimer la mobilité (Poterba et Summers, 1986).
+
+\section{Fondements théoriques des transitions entre statuts d'activité}
+
+Les transitions entre emploi, chômage et inactivité s'expliquent par des mécanismes que plusieurs courants théoriques décrivent chacun à sa manière.
+
+\subsection{Recherche d'emploi et appariement}
+
+Les modèles de recherche d'emploi (McCall, 1970 ; Mortensen, 1970) supposent que les personnes ne connaissent pas toutes les offres. Elles les découvrent au fil du temps et acceptent la première dont la rémunération dépasse un salaire de réserve, qui dépend de leurs ressources et du coût de la recherche. La probabilité de passer du chômage à l'emploi dépend donc de la fréquence des offres et de la décision de les accepter (Devine et Kiefer, 1991). La théorie de l'appariement (Mortensen et Pissarides, 1994 ; Pissarides, 2000) ajoute le côté des entreprises. L'accès à l'emploi résulte de la rencontre entre chercheurs d'emploi et postes vacants, que ralentissent des frictions d'information et de qualification.
+
+Dans sa forme standard, ce cadre ne retient que l'emploi et le chômage. Garibaldi et Wasmer (2005) le prolongent par un modèle à trois états qui distingue le chômage et l'inactivité, et qui rend compte des flux entre l'emploi et la non-participation. Ces modèles supposent aussi des offres accessibles à tous. Lorsque l'informalité domine, les relations personnelles peuvent peser davantage. Granovetter (1973) souligne leur rôle dans la circulation de l'information sur les emplois, et Calvó-Armengol et Jackson (2004) montrent que les réseaux sociaux influencent l'accès à l'emploi et entretiennent des inégalités entre groupes.
+
+\subsection{Les flux entre statuts}
+
+Les taux de chômage, d'activité et d'emploi décrivent des stocks. Blanchard et Diamond (1990) montrent l'intérêt d'étudier les flux. Deux économies peuvent avoir le même taux de chômage alors que l'une connaît beaucoup d'entrées et de sorties et l'autre peu de mouvements. La littérature s'est ensuite demandé si les variations du chômage viennent surtout des sorties ou des entrées. Shimer (2012) attribue aux sorties du chômage environ les trois quarts des fluctuations du chômage américain depuis 1948, alors qu'Elsby, Michaels et Solon (2009) soulignent le rôle des entrées par licenciement.
+
+Marston (1976) analyse, lui, les flux entre trois états, l'emploi, le chômage et la non-participation, qu'il range dans une matrice de neuf probabilités dont deux suffisent par ligne. Il montre que les sorties de l'emploi sont la cause principale des taux de chômage élevés des non-Blancs, des femmes et des adolescents. Chaque ligne décrit le devenir des personnes d'un même statut de départ et totalise un. Les trois probabilités de maintien sont donc déterminées par les six probabilités de changement de statut.
+
+
+
+Sous certaines conditions de stabilité, la répartition entre les trois statuts converge vers une distribution de long terme $\pi$, telle que $\pi=\pi P$, où $P$ est la matrice de transition.
+
+\subsection{La frontière entre chômage et inactivité}
+
+Au sens du BIT, une personne est au chômage lorsqu'elle est sans emploi, disponible et en recherche active, et les autres personnes sans emploi sont classées inactives. Cette frontière est statistique car certains inactifs souhaitent travailler mais ne cherchent pas, faute d'opportunités, à cause du coût de la recherche ou par découragement. Un passage du chômage à l'inactivité ne signifie donc pas toujours un départ définitif du marché. La définition élargie de l'ANSD compte parmi les chômeurs les personnes disponibles qui ne cherchent pas pour des raisons indépendantes de leur volonté. Avec cette version, une personne qui cesse de chercher pour une telle raison reste au chômage, alors que le même changement apparaît comme une transition vers l'inactivité avec la version stricte.
+
+La situation du ménage joue aussi. L'effet du travailleur additionnel (Lundberg, 1985) décrit l'entrée sur le marché du travail d'un membre du ménage auparavant inactif lorsque le revenu d'un autre membre diminue, par exemple après une perte d'emploi. Les transitions dépendent donc de la personne et de la situation économique et familiale qui l'entoure.
+
+\subsection{Segmentation, dualisme et informalité}
+
+La théorie de la segmentation (Doeringer et Piore, 1971) distingue un marché primaire, aux emplois stables et mieux rémunérés, et un marché secondaire, aux emplois précaires, entre lesquels les passages sont difficiles. Dans les pays en développement, Lewis (1954) oppose un secteur traditionnel à main-d'œuvre excédentaire et un secteur moderne plus productif, et Harris et Todaro (1970) montrent que la migration vers la ville peut se poursuivre malgré le chômage urbain tant que le revenu espéré reste attractif. Fields (1975) nuance ce schéma en soulignant l'existence d'activités intermédiaires entre emploi moderne et chômage ouvert, ce qui explique qu'un chômage déclaré limité puisse coexister avec beaucoup de précarité.
+
+Reste à savoir si l'informalité est subie ou choisie. Maloney (1999, 2004) montre qu'elle ne correspond pas toujours à un repli, et Günther et Launov (2012) montrent l'hétérogénéité du secteur informel à partir de données ivoiriennes. Pour le Sénégal, Rodríguez-Castelán et Vázquez (2026) estiment que l'informalité est surtout volontaire, alors que Danquah, Schotte et Sen (2021) observent une forte persistance dans le segment inférieur.
+
+\subsection{Capital humain, genre et parcours de vie}
+
+La théorie du capital humain (Becker, 1964 ; Mincer, 1974) voit dans l'éducation, la formation et l'expérience des investissements qui améliorent l'accès à l'emploi et le maintien dans l'emploi. On s'attend donc à ce que les personnes plus instruites sortent plus souvent du chômage vers l'emploi, même si cette relation dépend des emplois disponibles. Il est important distinguer l'âge de l'expérience car une personne plus âgée n'est pas forcément mieux insérée, et les jeunes, en phase d'insertion, changent plus souvent de statut.
+
+L'économie de l'allocation du temps (Mincer, 1962 ; Becker, 1965) explique pourquoi les femmes peuvent connaître des trajectoires différentes. Lorsque les responsabilités domestiques reposent surtout sur elles, elles peuvent passer plus souvent à l'inactivité ou rencontrer plus de difficultés à retrouver un emploi. Ces écarts peuvent aussi refléter des différences de qualification, de secteur ou de milieu de résidence.
+
+L'approche par les parcours de vie (Moen et Sweet, 2004) inscrit les statuts dans des séquences où les événements passés pèsent sur les possibilités futures. Delautre, Gardiner et Verick (2021) notent qu'elle exige des méthodes différentes et dépend de données difficiles à obtenir dans les pays en développement.
+
+\subsection{Persistance : hystérèse et dépendance d'état}
+
+Blanchard et Summers (1986) ont développé la notion d'hystérèse c'est-à-dire un choc sur le marché du travail peut avoir des effets persistants après sa disparition. Parmi les mécanismes avancés figurent la dépréciation des compétences pendant le chômage (Pissarides, 1992) et la position des salariés en place par rapport aux personnes sans emploi (Lindbeck et Snower, 1988). Heckman (1981) distingue la vraie dépendance d'état, où un statut passé modifie les chances futures, de l'hétérogénéité inobservée, où des caractéristiques stables non mesurées expliquent la persistance. Observer une personne dans le même statut à deux dates mesure donc une persistance observée, et ne démontre ni une dépendance d'état ni un effet d'hystérèse : nous l'interpréterons comme une mesure de stabilité.
+
 
 \section{Revue empirique}
-\textit{À compléter ultérieurement.}
+Les transitions entre emploi, chômage et inactivité ont donné lieu à de nombreux travaux, menés dans des contextes et avec des données très variés. Nous présentons dans ce qui suit les principaux apports, avant de les confronter pour dégager les enseignements utiles à notre étude.
+
+\subsection{Probabilités de transition entre emploi, chômage et inactivité et leurs déterminants}
+
+Les travaux de Taşçı et Tansel (2005) offrent un bon point de départ pour notre revue. Ils analysent le marché du travail turc à partir du panel de l'enquête sur la force de travail de 2000 et 2001, calculent des probabilités de transition annuelles entre les trois statuts, par sexe, milieu de résidence et situation matrimoniale, puis estiment des logits multinomiaux séparés pour les hommes et les femmes. Sur 19~653 individus appariés entre les premiers trimestres de 2000 et 2001, la probabilité de rester en emploi est de 61,4~\% pour les femmes contre 86,15~\% pour les hommes. Les citadines ont un chômage plus élevé que les citadins, parce qu'elles sortent moins du chômage vers l'emploi et passent plus souvent de l'emploi au chômage. L'éducation réduit aussi le risque de perdre son emploi, alors que les jeunes en perdent plus souvent. Ces résultats montrent que le statut de départ et le sexe pèsent beaucoup sur les trajectoires, mais l'intervalle d'un an et la crise de 2001 qui traverse la période ne permettent pas de généraliser.
+
+Dans la même perspective, Tansel et Özdemir (2019) s'inspirent de cette démarche pour l'Egypte, en y ajoutant la distinction entre emploi formel et informel, à partir du panel de 2006 à 2012 et de processus de Markov par sexe. L'emploi public y est l'état le plus persistant pour les hommes comme pour les femmes, l'inactivité est le deuxième état le plus persistant pour les femmes et le chômage est l'état le plus mobile. La principale limite tient ici au nombre d'années qui séparent les deux enquêtes. A six ans d'écart, tous les mouvements intermédiaires échappent à l'analyse, ce qui rend ces résultats difficilement comparables à ceux de la Turquie, observés à un an d'intervalle.
+
+En revanche, les travaux européens disposent d'enquêtes harmonisées à un intervalle plus court. Gerbery et Miklošovič (2020) appliquent le même schéma à la Slovaquie. Ils calculent des probabilités de transition et l'indice de mobilité de Shorrocks sur les données longitudinales EU-SILC, puis estiment des logits multinomiaux, et concluent à une faible mobilité du marché slovaque. Ward-Warmedinger et Macchiarelli (2014) élargissent la comparaison à 23 pays européens entre 1998 et 2008 à partir de l'enquête européenne sur les forces de travail, et montrent que cette faible mobilité varie fortement d'un pays à l'autre : la probabilité de rester au chômage d'une période à l'autre est d'environ 60~\% dans la zone euro et en Europe centrale et orientale, contre environ 40~\% au Danemark et en Suède. Les marchés les plus mobiles sont ceux de l'Espagne, du Luxembourg, des Pays-Bas, du Danemark et de la Suède, où la mobilité concerne surtout les moins de 29 ans, les plus instruits et les femmes.
+
+\subsection{Dynamique du marché du travail en Afrique et dans les pays en développement}
+
+Les travaux précédents portent davantage sur des marchés du travail différents de celui du Sénégal, où l'informalité est très répandue. Les études africaines, moins nombreuses, permettent de vérifier dans quelle mesure leurs enseignements s'y transposent. Ranchhod et Dinkelman (2008) construisent un fichier longitudinal à partir du panel rotatif des enquêtes sud-africaines sur la force de travail de 2001 à 2003 et estiment des transitions sur six mois. Parmi les chômeurs de 15 à 58 ans en recherche active, 19,7~\% trouvent un emploi (9,46~\% dans l'informel, 10,21~\% dans le formel), et parmi les chômeurs blancs adultes en recherche active, 27,1~\% quittent la population active. Les travailleurs de l'informel accèdent plus souvent à l'emploi formel que les chômeurs en recherche. Une baisse du chômage peut donc traduire des retraits du marché du travail plutôt que des retours à l'emploi, mais la durée d'observation de six mois ne permet pas de savoir si les emplois trouvés durent.
+
+Cette question de la durabilité des emplois est précisément celle que traitent Danquah, Schotte et Sen (2021), qui comparent quatre pays africains en suivant les travailleurs d'une vague à l'autre. Au Ghana, en Tanzanie et en Ouganda, plus de 80~\% des indépendants informels de bas niveau restent dans cette catégorie ou passent au salariat informel de bas niveau. L'Afrique du Sud se distingue car parmi les indépendants formels, 50,8~\% le restent, contre environ 30~\% dans les trois autres pays. Donovan, Lu et Schoellman (2023) confirment, à une autre échelle, qu'une forte mobilité ne signifie pas que les travailleurs progressent. Sur 49 pays et 80 millions de personnes, les flux de main-d'œuvre sont plus élevés dans les économies en développement, du fait de passages fréquents depuis et vers des emplois marginaux, avec un facteur de deux à trois entre pays pauvres et riches. Ces trois études s'accordent donc sur un point : dans les économies où l'informalité domine, beaucoup de transitions ne correspondent pas à une amélioration de la situation professionnelle.
+
+Pour le Sénégal, les travaux disponibles ne portent pas sur les transitions. Kane (2014) étudie, à partir de l'enquête de suivi de la pauvreté de 2005, les déterminants de la participation des personnes de 15 à 65 ans au marché du travail, puis ceux du choix du secteur d'activité, à l'aide d'un logit puis d'un logit multinomial. Il insiste sur le rôle de l'éducation, du genre, du milieu de résidence et de l'âge. Cette étude illustre l'intérêt du logit multinomial pour les données sénégalaises, mais elle repose sur une seule date d'observation.
+
+\subsection{Qualité de la mesure des transitions}
+
+Une partie des écarts entre ces résultats vient de la façon dont les transitions sont mesurées. Poterba et Summers (1986) en donnent une explication ancienne : les erreurs de déclaration peuvent se compenser dans les taux agrégés, alors que les flux entre états y sont extrêmement sensibles. Leur correction suggère un marché du travail moins dynamique qu'il n'y paraît, puisque les erreurs créent des transitions parasites. A l'inverse, un intervalle d'observation long fait manquer des mouvements intermédiaires, si bien que les deux biais jouent en sens opposé. Samaniego de la Parra et Viegelahn (2021) illustrent ces difficultés avec l'enquête vietnamienne de 2011 à 2019, où chaque répondant est interrogé deux trimestres de suite : un chômeur y a environ 40~\% de chances d'être en emploi le trimestre suivant (39,9~\% en moyenne), et la probabilité trimestrielle de passer du chômage à l'inactivité baisse de 27~\% à environ 10~\% entre 2011 et 2015, puis remonte au-dessus de 20~\%. Les résultats corrigés de l'attrition et ceux qui ne le sont pas sont dans l'ensemble très proches, mais les auteurs ne corrigent pas les erreurs de classification. Assaad, Krafft et Yassin (2018) montrent, pour l'Egypte, que les données rétrospectives peuvent pallier l'absence de panel, mais demandent de la prudence sur ce qu'elles mesurent avec fiabilité. L'hypothèse markovienne d'ordre un est elle-même discutable. Shibata (2019), dans un document de travail du FMI, montre qu'un modèle de Markov à état caché améliore l'ajustement d'un facteur 30 par rapport à un modèle markovien étendu, avec un écart absolu moyen des probabilités de transition de 0,29 point contre 8,86 points.
+
+\subsection{Appariement des individus et choix des périodes d'observation}
+
+Avant toute estimation, il faut relier les réponses d'une même personne d'une enquête à l'autre, et cette opération pèse sur les résultats autant que la mesure du statut. Madrian et Lefgren (2000) l'ont montré pour l'enquête américaine CPS : un appariement oblige à arbitrer entre deux erreurs, retenir de faux appariements ou écarter des appariements valables, si bien que la règle retenue influe sur les transitions mesurées. Feng (2001) propose un algorithme fondé sur la règle de Bayes qui écarte moins d'appariements corrects. La pratique courante consiste à relier d'abord les ménages ou les individus par leur identifiant, puis à vérifier que le sexe et la date de naissance concordent et à écarter les cas qui ne s'apparient pas, comme le prévoit le guide des fichiers longitudinaux de l'enquête britannique sur la force de travail (Office for National Statistics, 2022). Le choix des périodes comparées découle ensuite du plan d'enquête. Au Viet Nam, où chaque répondant est interrogé deux trimestres de suite, Samaniego de la Parra et Viegelahn (2021) ne suivent les individus qu'à l'intérieur d'une même année : les transitions du premier au deuxième, du deuxième au troisième et du troisième au quatrième trimestre sont calculables, mais pas celle du quatrième trimestre vers le premier de l'année suivante. Donovan et al. (2023) suivent les mêmes personnes sur deux ou trois trimestres consécutifs, alors que Taşçı et Tansel (2005) comparent un même trimestre à un an d'intervalle. Le choix entre transitions rapprochées et transitions annuelles n'est donc pas libre : il découle du renouvellement de l'échantillon, et il fixe l'ampleur des mouvements intermédiaires qui échappent à l'analyse.
+
+Lorsque le suivi des individus n'est pas possible, d'autres solutions existent. Borowczyk-Martins et Pacini (2024) établissent des conditions d'identification des probabilités de transition à partir de séries de coupes transversales, et les pseudo-panels suivent des cohortes à la place des individus (Deaton, 1985 ; Verbeek, 2008). Cette dernière approche a un coût. Verbeek et Nijman (1993) montrent que l'estimateur de Deaton est incohérent si le nombre de périodes est faible.
+
+\subsection{Attrition entre les vagues d'un panel}
+
+Même avec un panel, la perte d'individus entre deux vagues menace la validité des estimations, et les travaux sur l'attrition vont de pertes modestes à très importantes. Dans le PSID américain, 12~\% des individus sont perdus après la deuxième année, puis environ 2,5 à 3~\% par an, si bien que 49~\% seulement de l'échantillon initial reste interrogé en 1989. L'attrition y est concentrée chez les individus au statut socio-économique plus faible, mais ses effets sur la représentativité restent limités (Fitzgerald, Gottschalk et Moffitt, 1998). Dans trois pays en développement, Alderman et al. (2001) relèvent 35~\% d'attrition en Bolivie sur deux ans, de 28~\% (femmes) à 41~\% (couples) au Kenya, et de 16~\% (ménages) à 22~\% (enfants d'âge préscolaire) en Afrique du Sud, mais concluent que les estimations multivariées peuvent ne pas être biaisées malgré une attrition élevée. Magruder et Nattrass (2006) vont dans le même sens pour le panel de Khayelitsha : les femmes, les habitants des baraques et les petits ménages sortent davantage, mais l'effet est faible et les coefficients ne diffèrent pas significativement. Baigrie et Eyal (2014) nuancent ce constat, car ils trouvent des signes modérés de biais dans les spécifications du marché du travail du panel sud-africain NIDS, surtout pour les hommes et les Africains.
+
+\subsection{Convergences et divergences entre les travaux, et positionnement de l'étude dans la littérature}
+
+Les auteurs s'accordent sur trois points : le statut de départ prédit fortement le statut d'arrivée (de 61~\% à 86~\% de maintien en emploi en Turquie selon le sexe), le sexe, l'âge et l'éducation sont associés aux transitions, et la mesure reste imparfaite. Leurs désaccords portent sur quatre questions. Donovan et al. trouvent des flux élevés dans les pays pauvres, alors que Tansel et Özdemir décrivent un marché égyptien très statique ; toutefois, la persistance varie selon l'état (forte dans l'emploi public, faible au chômage) et selon l'intervalle d'observation, d'un trimestre chez Samaniego de la Parra et Viegelahn à six ans chez Tansel et Özdemir, ce qui interdit de comparer des niveaux sans tenir compte de l'intervalle. Sur le sens de la mobilité, Donovan et al. y voient une circulation entre emplois marginaux et Danquah et al. un enfermement dans le bas de l'informalité, alors que Ranchhod et Dinkelman rappellent qu'une sortie du chômage peut être un retrait du marché (27,1~\% des chômeurs blancs adultes en recherche) : dans tous les cas, changer de statut ne signifie pas progresser. L'éducation protège de façon générale chez Taşçı et Tansel, mais seulement aux niveaux élevés dans la version de travail de Tansel et Özdemir, ce qui suggère un effet de seuil. Enfin, Fitzgerald et al., Alderman et al. et Magruder et Nattrass concluent à un biais limité malgré des pertes élevées, alors que Baigrie et Eyal relèvent un biais modéré : l'ampleur du biais dépend des données et se teste plutôt qu'elle ne se suppose.
+
+Les taux de transition ne se comparent donc d'une étude à l'autre que si l'on compare aussi la qualité de l'appariement et l'intervalle d'observation.
+
+Ces constats orientent notre démarche. La comparaison des niveaux de transition exige de tenir compte de l'intervalle d'observation, les matrices constituent le résultat de référence et les déterminants s'étudient ensuite statut de départ par statut de départ. La frontière entre chômage et inactivité reste fragile, la perte d'individus doit être mesurée et testée, et les pseudo-panels offrent une solution de repli si le suivi individuel s'avère insuffisant.
 
 \chapter{Données et méthodologie}
 \fancyhead[C]{\color{monbleu}DONNÉES ET MÉTHODOLOGIE}

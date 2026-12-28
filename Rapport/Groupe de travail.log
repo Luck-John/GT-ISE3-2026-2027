@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (MiKTeX 24.1) (preloaded format=pdflatex 2025.1.26)  20 DEC 2026 22:21
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (MiKTeX 24.1) (preloaded format=pdflatex 2025.1.26)  28 DEC 2026 05:15
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -1228,12 +1228,12 @@ LaTeX Font Info:    Trying to load font information for U+rsfs on input line 328
  (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/jknappen\ursfs.fd
 File: ursfs.fd 1998/03/24 rsfs font definition file (jk)
 )
-<Images/logo_ansd.jpg, id=222, 236.885pt x 213.79875pt>
+<Images/logo_ansd.jpg, id=306, 236.885pt x 213.79875pt>
 File: Images/logo_ansd.jpg Graphic file (type jpg)
 <use Images/logo_ansd.jpg>
 Package pdftex.def Info: Images/logo_ansd.jpg  used on input line 336.
 (pdftex.def)             Requested size: 94.75232pt x 85.51797pt.
-<Images/logo_ensae.jpg, id=223, 240.9pt x 210.7875pt>
+<Images/logo_ensae.jpg, id=307, 240.9pt x 210.7875pt>
 File: Images/logo_ensae.jpg Graphic file (type jpg)
 <use Images/logo_ensae.jpg>
 Package pdftex.def Info: Images/logo_ensae.jpg  used on input line 340.
@@ -1267,7 +1267,7 @@ l.418 \newpage
  [6
 
 ]
-Overfull \hbox (52.83098pt too wide) in paragraph at lines 468--482
+Overfull \hbox (7.88156pt too wide) in paragraph at lines 469--490
 [][] 
  []
 
@@ -1277,12 +1277,12 @@ Overfull \hbox (52.83098pt too wide) in paragraph at lines 468--482
 pdfTeX warning (ext4): destination with the same identifier (name{page.1}) has been already used, duplicate ignored
 <to be read again> 
                    \relax 
-l.498 
+l.506 
        [1
 
 
 ]
-LaTeX Font Info:    Trying to load font information for T1+pag on input line 503.
+LaTeX Font Info:    Trying to load font information for T1+pag on input line 511.
  (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/psnfss\t1pag.fd
 File: t1pag.fd 2001/06/04 font definitions for T1/pag.
 )
@@ -1291,13 +1291,13 @@ Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
 LaTeX Font Info:    Font shape `T1/pag/b/n' in size <10.95> not available
-(Font)              Font shape `T1/pag/db/n' tried instead on input line 503.
+(Font)              Font shape `T1/pag/db/n' tried instead on input line 511.
 
 
 Package hyperref Warning: The anchor of a bookmark and its parent's must not
-(hyperref)                be the same. Added a new anchor on input line 504.
+(hyperref)                be the same. Added a new anchor on input line 512.
 
-LaTeX Font Info:    Trying to load font information for U+futs on input line 511.
+LaTeX Font Info:    Trying to load font information for U+futs on input line 519.
 (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/fourier\ufuts.fd
 File: ufuts.fd 2024/07/22 Fontinst v1.933 font definitions for U/futs.
 )
@@ -1312,7 +1312,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 pdfTeX warning (ext4): destination with the same identifier (name{page.2}) has been already used, duplicate ignored
 <to be read again> 
                    \relax 
-l.511     \item d
+l.519     \item d
                  écrire les caractéristiques sociodémographiques des indi... [2]
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -1325,7 +1325,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 pdfTeX warning (ext4): destination with the same identifier (name{page.3}) has been already used, duplicate ignored
 <to be read again> 
                    \relax 
-l.531 
+l.539 
        [3]
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -1338,49 +1338,49 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 pdfTeX warning (ext4): destination with the same identifier (name{page.4}) has been already used, duplicate ignored
 <to be read again> 
                    \relax 
-l.536 \part
+l.544 \part
            {Cadre conceptuel et méthodologique} [4]
-Overfull \hbox (398.3386pt too wide) in paragraph at lines 536--536
+Overfull \hbox (398.3386pt too wide) in paragraph at lines 544--544
 []|[][][]| 
  []
 
 
-Overfull \vbox (13.19496pt too high) detected at line 536
+Overfull \vbox (19.13264pt too high) detected at line 544
  []
 
 
 pdfTeX warning (ext4): destination with the same identifier (name{page.5}) has been already used, duplicate ignored
 <to be read again> 
                    \relax 
-l.536 \part{Cadre conceptuel et méthodologique}
+l.544 \part{Cadre conceptuel et méthodologique}
                                                  [5
 
 ]
 Chapitre 1.
 
-Overfull \hbox (11.0pt too wide) in paragraph at lines 538--538
+Overfull \hbox (11.0pt too wide) in paragraph at lines 546--546
 [][][][][][][] 
  []
 
 
-Overfull \hbox (100.0pt too wide) in paragraph at lines 538--538
+Overfull \hbox (100.0pt too wide) in paragraph at lines 546--546
 |[][] []| 
  []
 
 Package lettrine.sty Info: Targeted height = 26.00792pt
 (lettrine.sty)             (for loversize=0, accent excluded),
 (lettrine.sty)             Lettrine height = 26.00783pt (C);
-(lettrine.sty)             reported on input line 542.
+(lettrine.sty)             reported on input line 550.
 LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <17.28> not available
-(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 547.
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 555.
 LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <10> not available
-(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 547.
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 555.
 
 pdfTeX warning (ext4): destination with the same identifier (name{page.6}) has been already used, duplicate ignored
 <to be read again> 
                    \relax 
-l.560 \section{Revue empirique}
-                                [6
+l.565 ...on{Les formes d'emploi et l'informalité}
+                                                   [6
 
 
 ]
@@ -1395,24 +1395,116 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 pdfTeX warning (ext4): destination with the same identifier (name{page.7}) has been already used, duplicate ignored
 <to be read again> 
                    \relax 
-l.563 \chapter
-              {Données et méthodologie} [7]
+l.580 L
+       a 19e CIST appelle main-d'œuvre potentielle les personnes sans emplo... [7]
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 25.92995pt, for example:
+(fancyhdr)                \setlength{\headheight}{25.92995pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-13.92995pt}.
+
+[8]
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 25.92995pt, for example:
+(fancyhdr)                \setlength{\headheight}{25.92995pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-13.92995pt}.
+
+[9]
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 25.92995pt, for example:
+(fancyhdr)                \setlength{\headheight}{25.92995pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-13.92995pt}.
+
+[10]
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 25.92995pt, for example:
+(fancyhdr)                \setlength{\headheight}{25.92995pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-13.92995pt}.
+
+[11]
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 25.92995pt, for example:
+(fancyhdr)                \setlength{\headheight}{25.92995pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-13.92995pt}.
+
+[12]
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 25.92995pt, for example:
+(fancyhdr)                \setlength{\headheight}{25.92995pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-13.92995pt}.
+
+[13]
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 25.92995pt, for example:
+(fancyhdr)                \setlength{\headheight}{25.92995pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-13.92995pt}.
+
+[14]
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 25.92995pt, for example:
+(fancyhdr)                \setlength{\headheight}{25.92995pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-13.92995pt}.
+
+[15]
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 25.92995pt, for example:
+(fancyhdr)                \setlength{\headheight}{25.92995pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-13.92995pt}.
+
+[16]
+Overfull \hbox (12.64935pt too wide) in paragraph at lines 688--689
+[]\T1/pnc/m/n/12 (-20) Lorsque le suivi des in-di-vi-dus n'est pas pos-sible, d'autres so-lu-tions existent. Borowczyk-
+ []
+
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 25.92995pt, for example:
+(fancyhdr)                \setlength{\headheight}{25.92995pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-13.92995pt}.
+
+[17]
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 25.92995pt, for example:
+(fancyhdr)                \setlength{\headheight}{25.92995pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-13.92995pt}.
+
+[18]
 Chapitre 2.
 
-Overfull \hbox (11.0pt too wide) in paragraph at lines 563--563
+Overfull \hbox (11.0pt too wide) in paragraph at lines 702--702
 [][][][][][][] 
  []
 
 
-Overfull \hbox (100.0pt too wide) in paragraph at lines 563--563
+Overfull \hbox (100.0pt too wide) in paragraph at lines 702--702
 |[][] []| 
  []
 
 Package lettrine.sty Info: Targeted height = 26.00792pt
 (lettrine.sty)             (for loversize=0, accent excluded),
 (lettrine.sty)             Lettrine height = 26.00783pt (C);
-(lettrine.sty)             reported on input line 567.
-[8
+(lettrine.sty)             reported on input line 706.
+[19
 
 ]
 
@@ -1422,34 +1514,34 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-13.92995pt}.
 
-[9]
-Overfull \hbox (398.3386pt too wide) in paragraph at lines 591--591
+[20]
+Overfull \hbox (398.3386pt too wide) in paragraph at lines 730--730
 []|[][][]| 
  []
 
 
-Overfull \vbox (13.19496pt too high) detected at line 591
+Overfull \vbox (19.13264pt too high) detected at line 730
  []
 
-[10
+[21
 
 ]
 Chapitre 3.
 
-Overfull \hbox (11.0pt too wide) in paragraph at lines 593--593
+Overfull \hbox (11.0pt too wide) in paragraph at lines 732--732
 [][][][][][][] 
  []
 
 
-Overfull \hbox (100.0pt too wide) in paragraph at lines 593--593
+Overfull \hbox (100.0pt too wide) in paragraph at lines 732--732
 |[][] []| 
  []
 
 Package lettrine.sty Info: Targeted height = 26.00792pt
 (lettrine.sty)             (for loversize=0, accent excluded),
 (lettrine.sty)             Lettrine height = 26.00783pt (C);
-(lettrine.sty)             reported on input line 597.
-[11
+(lettrine.sty)             reported on input line 736.
+[22
 
 
 ]
@@ -1460,23 +1552,23 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-12.64995pt}.
 
-[12]
+[23]
 Chapitre 4.
 
-Overfull \hbox (11.0pt too wide) in paragraph at lines 614--614
+Overfull \hbox (11.0pt too wide) in paragraph at lines 753--753
 [][][][][][][] 
  []
 
 
-Overfull \hbox (100.0pt too wide) in paragraph at lines 614--614
+Overfull \hbox (100.0pt too wide) in paragraph at lines 753--753
 |[][] []| 
  []
 
 Package lettrine.sty Info: Targeted height = 26.00792pt
 (lettrine.sty)             (for loversize=0, accent excluded),
 (lettrine.sty)             Lettrine height = 26.00783pt (C);
-(lettrine.sty)             reported on input line 618.
-[13
+(lettrine.sty)             reported on input line 757.
+[24
 
 ]
 
@@ -1486,29 +1578,29 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-13.92995pt}.
 
-[14]
+[25]
 Chapitre 5.
 
-Overfull \hbox (11.0pt too wide) in paragraph at lines 635--635
+Overfull \hbox (11.0pt too wide) in paragraph at lines 774--774
 [][][][][][][] 
  []
 
 
-Overfull \hbox (100.0pt too wide) in paragraph at lines 635--635
+Overfull \hbox (100.0pt too wide) in paragraph at lines 774--774
 |[][] []| 
  []
 
 Package lettrine.sty Info: Targeted height = 26.00792pt
 (lettrine.sty)             (for loversize=0, accent excluded),
 (lettrine.sty)             Lettrine height = 26.00783pt (C);
-(lettrine.sty)             reported on input line 639.
-[15
+(lettrine.sty)             reported on input line 778.
+[26
 
-] [16
+] [27
 
 ]
 
-LaTeX Warning: Empty `thebibliography' environment on input line 675.
+LaTeX Warning: Empty `thebibliography' environment on input line 814.
 
 [13
 
@@ -1517,7 +1609,15 @@ LaTeX Warning: Empty `thebibliography' environment on input line 675.
 
 ] (Groupe de travail.toc [15
 
-])
+]
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 24.64995pt, for example:
+(fancyhdr)                \setlength{\headheight}{24.64995pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-12.64995pt}.
+
+[16])
 \tf@toc=\write9
 \openout9 = `"Groupe de travail.toc"'.
 
@@ -1529,26 +1629,26 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-12.64995pt}.
 
-[16] (Groupe de travail.aux)
+[17] (Groupe de travail.aux)
  ***********
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-01-04>
  ***********
 Package rerunfilecheck Info: File `"Groupe de travail".out' has not changed.
-(rerunfilecheck)             Checksum: 4A428F4594BC38D8EF4A50FFFC94CED1;9548.
+(rerunfilecheck)             Checksum: E71886A0A6D448EB924730E313C30F64;17380.
  ) 
 Here is how much of TeX's memory you used:
- 37465 strings out of 474486
- 745614 string characters out of 5744227
- 1939542 words of memory out of 5000000
- 58641 multiletter control sequences out of 15000+600000
- 645082 words of font info for 303 fonts, out of 8000000 for 9000
+ 37585 strings out of 474486
+ 747000 string characters out of 5744227
+ 1941542 words of memory out of 5000000
+ 58666 multiletter control sequences out of 15000+600000
+ 650451 words of font info for 347 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 101i,13n,107p,1138b,1463s stack positions out of 10000i,1000n,20000p,200000b,200000s
-<C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/type1/public/fourier/fourier-orns.pfb><C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/type1/urw/ncntrsbk/uncb8a.pfb><C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/type1/urw/ncntrsbk/uncbi8a.pfb><C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/type1/urw/ncntrsbk/uncr8a.pfb><C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/type1/urw/ncntrsbk/uncri8a.pfb>
-Output written on "Groupe de travail.pdf" (28 pages, 199461 bytes).
+ 101i,13n,107p,1853b,1463s stack positions out of 10000i,1000n,20000p,200000b,200000s
+<C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr10.pfb><C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/type1/public/fourier/fourier-orns.pfb><C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/type1/urw/ncntrsbk/uncb8a.pfb><C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/type1/urw/ncntrsbk/uncbi8a.pfb><C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/type1/urw/ncntrsbk/uncr8a.pfb><C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/type1/urw/ncntrsbk/uncri8a.pfb><C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/type1/urw/symbol/usyr.pfb><C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmri8a.pfb>
+Output written on "Groupe de travail.pdf" (40 pages, 283945 bytes).
 PDF statistics:
- 507 PDF objects out of 1000 (max. 8388607)
- 66 named destinations out of 1000 (max. 500000)
- 109079 words of extra memory for PDF output out of 128383 (max. 10000000)
+ 714 PDF objects out of 1000 (max. 8388607)
+ 99 named destinations out of 1000 (max. 500000)
+ 109247 words of extra memory for PDF output out of 128383 (max. 10000000)
 
